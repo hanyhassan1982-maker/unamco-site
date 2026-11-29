@@ -3,10 +3,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const IMG = '../assets/img/projects/', p2 = n => String(n).padStart(2, '0');
   const NS = 'http://www.w3.org/2000/svg';
-  const rnd = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
   $('#year').textContent = new Date().getFullYear();
-
-  /* ---- بيانات المشاريع ---- */
   const projects = [
     { id: 7,  cat: 'towers', name: 'فندق هيلتون الرياض', client: 'الشركة اللطيفية', place: 'حي غرناطة، الرياض', count: 1 },
     { id: 3,  cat: 'towers', name: 'المركز المالي كافد – برج 310', client: 'شركة موبكو', place: 'حي الصحافة، الرياض', count: 1 },
@@ -26,25 +23,9 @@
     { id: 5,  cat: 'public', name: 'عمارة 12 شقة و4 محلات', client: 'الأستاذة عواطف باطرفي', place: 'حي الرمال، الرياض', count: 5 }
   ];
 
-  const byId = id => projects.findIndex(p => p.id === id);
-
-  /* ---- السماء: شروق ← غروب ← ليل ---- */
-  const stars = $('#stars');
-  for (let i = 0; i < 110; i++) { const s = document.createElement('i'); s.style.cssText = `left:${rnd() * 100}%;top:${rnd() * 100}%;animation-delay:${rnd() * 3.5}s;opacity:${.4 + rnd() * .6};transform:scale(${.6 + rnd() * 1.2})`; stars.append(s); }
-  const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-  const sky = () => {
-    const max = document.documentElement.scrollHeight - innerHeight, p = max > 0 ? scrollY / max : 0;
-    document.documentElement.style.setProperty('--n', ss(0.05, 0.62, p).toFixed(3));
-  };
-  addEventListener('scroll', sky, { passive: true }); addEventListener('resize', sky); sky();
-
-  /* ---- الهيدر والقائمة ---- */
-  const hd = $('#hd');
-  const onScroll = () => hd.classList.toggle('solid', scrollY > 60);
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  $('#menuBtn').onclick = e => { const o = hd.classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', o); };
-  $$('#nav a').forEach(a => a.addEventListener('click', () => { hd.classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', false); }));
-
+  const hd = $('#hd'), menu = $('#menuBtn');
+  menu.onclick = () => { const o = hd.classList.toggle('open'); menu.setAttribute('aria-expanded', o); };
+  $$('#nav a').forEach(a => a.addEventListener('click', () => { hd.classList.remove('open'); menu.setAttribute('aria-expanded', false); }));
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
   $$('.rv').forEach(el => io.observe(el));
   const cio = new IntersectionObserver(es => es.forEach(e => {
@@ -55,82 +36,45 @@
   }), { threshold: .6 });
   $$('[data-count]').forEach(el => cio.observe(el));
 
-  /* ---- الجملة التي تضيء كلمة كلمة ---- */
+  /* الجملة تضيء كلمة كلمة */
   const big = $('#bigText');
   big.innerHTML = big.textContent.split(' ').map(w => `<span class="w">${w}</span>`).join(' ');
   const words = $$('.w', big);
-  const lit = () => {
-    const r = big.getBoundingClientRect(), vh = innerHeight;
-    const prog = Math.min(1, Math.max(0, (vh * .85 - r.top) / (r.height + vh * .35)));
-    const n = Math.round(prog * words.length);
-    words.forEach((w, i) => w.classList.toggle('on', i < n));
-  };
+  const lit = () => { const r = big.getBoundingClientRect(), vh = innerHeight; const prog = Math.min(1, Math.max(0, (vh * .85 - r.top) / (r.height + vh * .35))); const n = Math.round(prog * words.length); words.forEach((w, i) => w.classList.toggle('on', i < n)); };
   if (reduce) words.forEach(w => w.classList.add('on')); else { addEventListener('scroll', lit, { passive: true }); lit(); }
 
-  /* ---- مدينة المشاريع: كل مبنى مشروع، ومظهره من نوع المشروع ---- */
-  const G = 560;                       // خط الأرض
-  const kinds = {
-    tower:  (x, w, h) => `M${x} ${G}V${G - h + 34}L${x + w} ${G - h}V${G}Z`,                       // قمة مائلة بميل الشعار
-    kafd:   (x, w, h) => `M${x} ${G}V${G - h + 46}L${x + w / 2} ${G - h}L${x + w} ${G - h + 46}V${G}Z`,
-    stepped:(x, w, h) => `M${x} ${G}V${G - h * .72}H${x + w * .14}V${G - h}H${x + w * .86}V${G - h * .72}H${x + w}V${G}Z`,
-    block:  (x, w, h) => `M${x} ${G}V${G - h}H${x + w * .3}V${G - h - 16}H${x + w * .62}V${G - h}H${x + w}V${G}Z`,
-    low:    (x, w, h) => `M${x} ${G}V${G - h}H${x + w * .7}V${G - h - 22}H${x + w}V${G}Z`,
-    saw:    (x, w, h) => { const t = 3, s = w / t; let d = `M${x} ${G}V${G - h}`; for (let i = 0; i < t; i++) d += `L${x + s * i + s * .55} ${G - h - 26}L${x + s * (i + 1)} ${G - h}`; return d + `V${G}Z`; },
-    silo:   (x, w, h) => { const r = w / 2; return `M${x} ${G}V${G - h + r}A${r} ${r} 0 0 1 ${x + w} ${G - h + r}V${G}Z`; },
-    mosque: (x, w, h) => { const bh = h * .46, r = w * .3, cx = x + w * .4, mx = x + w * .8, mw = w * .13;
-      return `M${x} ${G}V${G - bh}H${x + w * .72}V${G}Z M${cx - r} ${G - bh}A${r} ${r} 0 0 1 ${cx + r} ${G - bh}Z M${mx} ${G}V${G - h + 22}L${mx + mw / 2} ${G - h}L${mx + mw} ${G - h + 22}V${G}Z`; }
-  };
-  const city = [
-    [9, 'low', 118, 190], [7, 'stepped', 108, 430], [3, 'kafd', 92, 520], [10, 'block', 102, 320], [6, 'tower', 92, 480],
-    [2, 'low', 128, 240], [8, 'block', 128, 270], [16, 'tower', 96, 370], [4, 'mosque', 124, 310], [13, 'saw', 112, 200],
-    [11, 'saw', 120, 226], [12, 'silo', 66, 300], [14, 'low', 104, 180], [15, 'block', 100, 236], [1, 'stepped', 92, 350], [5, 'block', 92, 280]
-  ];
-  const svg = $('#skyline'); const GAP = 6;
-  const totalW = city.reduce((s, c) => s + c[2] + GAP, 0) + 20;
-  svg.setAttribute('viewBox', `0 0 ${totalW} ${G + 24}`);
-  let defs = '', body = '', x = 14;
-  city.forEach(([id, kind, w, h], i) => {
-    const pi = byId(id), pr = projects[pi], d = kinds[kind](x, w, h), top = G - h - 30;
-    let win = '';
-    for (let yy = G - 26; yy > top + 24; yy -= 24) for (let xx = x + 9; xx < x + w - 14; xx += 16) if (rnd() < .62) win += `M${xx.toFixed(0)} ${yy}h7v11h-7z`;
-    defs += `<clipPath id="cp${i}"><path d="${d}"/></clipPath>`;
-    body += `<g class="bld" style="--i:${i}" tabindex="0" role="button" data-open="${pi}" data-name="${pr.name}" data-sub="${pr.client} · ${pr.place}" aria-label="${pr.name} – ${pr.place}">
-      <g clip-path="url(#cp${i})"><image href="${IMG}p${p2(id)}/cover.jpg" x="${x}" y="${top}" width="${w}" height="${G - top}" preserveAspectRatio="xMidYMid slice"/>
-        <rect class="dim" x="${x}" y="${top}" width="${w}" height="${G - top}"/><path class="win" d="${win}"/></g>
-      <path class="shape" d="${d}" fill="none"/></g>`;
-    x += w + GAP;
-  });
-  svg.innerHTML = `<defs>${defs}</defs>${body}<rect class="ground" x="0" y="${G}" width="${totalW}" height="24"/>`;
-  const cap = $('#cap'), capN = $('#capN'), capDefault = cap.innerHTML;
-  const setCap = el => { if (el) { cap.innerHTML = `<b>${el.dataset.name}</b> — ${el.dataset.sub}`; capN.textContent = 'CLICK TO OPEN'; } else { cap.innerHTML = capDefault; capN.textContent = '16 PROJECTS'; } };
-  svg.addEventListener('pointerover', e => setCap(e.target.closest('.bld')));
-  svg.addEventListener('pointerleave', () => setCap(null));
-  svg.addEventListener('focusin', e => setCap(e.target.closest('.bld')));
-  svg.addEventListener('focusout', () => setCap(null));
+  /* ---- رسم معماري لبرج يُرسم بالخطوط ---- */
+  const draw = $('#draw'); let k = 0, out = '';
+  const L = (d, cls = '', delay) => `<path class="ln ${cls}" pathLength="1" style="--d:${delay ?? (k += 14)}" d="${d}"/>`;
+  const D = (d, delay) => `<path class="ln dash" style="--d:${delay}" d="${d}"/>`;
+  const T = (x, y, s, delay, a = 'start') => `<text x="${x}" y="${y}" text-anchor="${a}" style="--d:${delay}">${s}</text>`;
+  const G = 600, X0 = 130, X1 = 310;
+  out += L(`M20 ${G}H420`, 'bold', 0);                                           // الأرض
+  out += L(`M${X0} ${G}V150H${X1}V${G}`, 'bold', 150);                           // جسم البرج
+  out += L(`M${X0 + 24} 150V96H${X1 - 24}V150`, 'bold', 520);                    // التاج
+  out += L(`M${X0 + 48} 96L220 40L${X1 - 48} 96`, '', 700);                      // القمة المائلة
+  out += L(`M220 40V8`, 'thin', 820);
+  for (let y = 174, i = 0; y < G; y += 26, i++) out += L(`M${X0} ${y}H${X1}`, 'thin', 800 + i * 40);   // الأدوار
+  for (let x = X0 + 30, i = 0; x < X1; x += 30, i++) out += L(`M${x} 150V${G}`, 'thin', 1100 + i * 60);   // الأعمدة
+  out += L(`M30 ${G}V470H${X0}`, '', 1500) + L(`M${X1} 470H410V${G}`, '', 1500);   // البوديوم
+  for (let x = 56; x < X0 - 8; x += 24) out += L(`M${x} 500V570`, 'thin', 1800);
+  for (let x = X1 + 24; x < 404; x += 24) out += L(`M${x} 500V570`, 'thin', 1800);
+  // محاور وأبعاد بالأزرق
+  [X0, 220, X1].forEach((x, i) => { out += D(`M${x} 650V${G + 4}M${x} 30V-6`, 1900 + i * 150).replace('V-6', 'V-6'); });
+  ['A', 'B', 'C'].forEach((c, i) => { const x = [X0, 220, X1][i]; out += `<circle class="bub" cx="${x}" cy="-18" r="11" style="--d:${2000 + i * 150}"/>` + T(x, -15, c, 2000 + i * 150, 'middle'); });
+  out += D(`M60 ${G + 26}H${X0 - 0}M${X0} ${G + 20}V${G + 32}M60 ${G + 20}V${G + 32}`, 2300) + T(95, G + 42, '6.00', 2300, 'middle');
+  out += D(`M${X0} ${G + 26}H220M220 ${G + 20}V${G + 32}`, 2400) + T(175, G + 42, '9.00', 2400, 'middle');
+  out += D(`M220 ${G + 26}H${X1}M${X1} ${G + 20}V${G + 32}`, 2500) + T(265, G + 42, '9.00', 2500, 'middle');
+  [[G, '±0.00'], [150, '+ 48.00'], [40, '+ 70.00']].forEach(([y, s], i) => { out += D(`M${X1 + 14} ${y}H432M${X1 + 14} ${y}l8 -5v10z`, 2600 + i * 120) + T(432, y - 6, s, 2600 + i * 120, 'end'); });
+  draw.innerHTML = out;
 
-  /* ---- الخدمات: برج كل طابق فيه خدمة ---- */
-  const services = [
-    ['إنشاء المباني السكنية والتجارية', 'Construction'], ['الصيانة والترميم والتأهيل', 'Restoration'],
-    ['أعمال الهيكل الإنشائي والخرسانة', 'Structure'], ['أعمال البنية التحتية وتسوية المواقع', 'Infrastructure'],
-    ['إدارة وتنظيم مواقع المشاريع', 'Project management'], ['أعمال أنظمة السلامة', 'Safety'], ['أعمال الإلكتروميكانيكال', 'Electro-mechanical']
-  ];
-  const list = $('#svcList'), tower = $('#tower');
-  list.innerHTML = services.map(([n, en], i) => `<li class="svc${i === 0 ? ' on' : ''}" data-i="${i}"><span class="n">${p2(i + 1)}</span><h3>${n}</h3><span class="en">${en}</span></li>`).join('');
-  let t = `<path d="M150 6L240 30H60Z" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.5)"/><path d="M150 -14V6" stroke="#fff" opacity=".6"/><circle cx="150" cy="-16" r="3" fill="#FF5A4F"><animate attributeName="opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/></circle>`;
-  services.forEach((s, i) => {
-    const y = 34 + i * 74;
-    t += `<g class="floor" data-i="${i}"><rect class="fl${i === 0 ? ' on' : ''}" x="60" y="${y}" width="180" height="68"/>`;
-    for (let c = 0; c < 5; c++) t += `<rect class="wd${i === 0 ? ' on' : ''}" x="${72 + c * 34}" y="${y + 16}" width="20" height="30"/>`;
-    t += `</g>`;
-  });
-  t += `<rect x="30" y="552" width="240" height="6" fill="#A7A9AC"/>`;
-  tower.innerHTML = t;
-  const setSvc = i => {
-    $$('.svc', list).forEach((l, k) => l.classList.toggle('on', k === i));
-    $$('.floor', tower).forEach((f, k) => { $('.fl', f).classList.toggle('on', k === i); $$('.wd', f).forEach(w => w.classList.toggle('on', k === i)); });
-  };
-  list.addEventListener('pointerover', e => { const l = e.target.closest('.svc'); if (l) setSvc(+l.dataset.i); });
-  tower.addEventListener('pointerover', e => { const f = e.target.closest('.floor'); if (f) setSvc(+f.dataset.i); });
+  /* ---- الخدمات: جدول أعمال ---- */
+  const icons = ['<path d="M3 21V9l9-6 9 6v12H3Z"/><path d="M9 21v-8h6v8M3 10h18"/>', '<path d="M4 20h16M6 17l5-5 3 3 5-7M17 8h2v2"/><path d="M4 4h16v16H4z"/>', '<path d="M3 21h18M6 21V7h12v14M4 7l8-4 8 4M9 11h6M9 15h6"/>', '<path d="M2 19h20M3 15l5-6 4 4 5-8 4 4M5 19v-4M12 19v-6M19 19v-7"/>', '<rect x="3" y="5" width="18" height="16"/><path d="M7 3v4M17 3v4M3 10h18M7 14h3M14 14h3M7 18h3"/>', '<path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6l-8-4Z"/><path d="m9 12 2 2 4-4"/>', '<path d="M4 5h7v7H4zM13 12h7v7h-7zM11 8h4M8 12v4h5M17 4v5M14 6h6"/>'];
+  const services = [['إنشاء المباني السكنية والتجارية', 'Construction'], ['الصيانة والترميم والتأهيل', 'Restoration'], ['أعمال الهيكل الإنشائي والخرسانة', 'Structure'], ['أعمال البنية التحتية وتسوية المواقع', 'Infrastructure'], ['إدارة وتنظيم مواقع المشاريع', 'Project management'], ['أعمال أنظمة السلامة', 'Safety'], ['أعمال الإلكتروميكانيكال', 'Electro-mechanical']];
+  const sl = $('#svcList');
+  sl.innerHTML = services.map(([n, en], i) => `<li class="svc"><span class="n">${p2(i + 1)}</span><svg viewBox="0 0 24 24" aria-hidden="true">${icons[i].replace(/<(path|rect) /g, '<$1 pathLength="1" ')}</svg><h3>${n}</h3><span class="en">${en}</span></li>`).join('');
+  const sio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); sio.unobserve(e.target); } }), { threshold: .5 });
+  $$('.svc', sl).forEach(el => sio.observe(el));
 
   /* ---- فهرس المشاريع ---- */
   const plist = $('#plist'), fl = $('#float'), flImg = $('img', fl);
@@ -170,8 +114,7 @@
     thumbs.innerHTML = Array.from({ length: gp.count }, (_, k) => `<button type="button" aria-label="الصورة ${k + 1}"><img src="${IMG}p${p2(gp.id)}/t${p2(k + 1)}.jpg" alt="" loading="lazy"></button>`).join('');
     dlg.showModal(); show(0);
   };
-  plist.addEventListener('click', openFrom); svg.addEventListener('click', openFrom);
-  svg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openFrom(e); } });
+  plist.addEventListener('click', openFrom);
   thumbs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show([...thumbs.children].indexOf(b)); });
   $('#galleryPrev').onclick = () => show(gi - 1); $('#galleryNext').onclick = () => show(gi + 1);
   dlg.addEventListener('keydown', e => {
