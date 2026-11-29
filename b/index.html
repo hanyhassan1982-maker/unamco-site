@@ -4,15 +4,19 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0B2D5B">
-<title>UNAMCO | النسخة ب</title>
+<meta name="theme-color" content="#050D1F">
+<title>UNAMCO | النسخة ب – مدينة أماكن</title>
 <link rel="icon" type="image/svg+xml" href="../assets/img/unamco-symbol.svg">
-<link rel="preload" as="image" href="../assets/img/projects/p07/01.jpg">
 <link rel="stylesheet" href="b.css">
 <script>document.documentElement.className='js'</script>
 </head>
 <body>
 <a class="skip" href="#main">تخطي إلى المحتوى</a>
+<div class="sky sky-night" aria-hidden="true"></div>
+<div class="sky sky-day" aria-hidden="true"></div>
+<div class="stars" id="stars" aria-hidden="true"></div>
+<div class="sun" aria-hidden="true"></div>
+<div class="moon" aria-hidden="true"></div>
 
 <header class="hd" id="hd">
   <a class="brand" href="#top" aria-label="UNAMCO - الرئيسية"><img src="../assets/img/unamco-logo.svg" alt="UNAMCO" width="87" height="46"></a>
@@ -24,47 +28,41 @@
 </header>
 
 <main id="main">
-  <section class="hero" id="top">
-    <img class="hero-img" src="../assets/img/projects/p07/01.jpg" alt="" fetchpriority="high">
-    <div class="wrap hero-body">
-      <p class="kicker">UNITED AMAKIN CONTRACTING EST. — RIYADH</p>
+  <section class="hero" id="top" style="padding:0">
+    <div class="wrap hero-top">
+      <p class="kicker">AMAKIN = PLACES · BUILDING STRONGER TOGETHER</p>
       <h1>نبني بثقة.<br><em>وننجز بإتقان.</em></h1>
-      <p class="hero-sub">حلول متكاملة للإنشاءات والأعمال الكهروميكانيكية وأنظمة السلامة، من أول فكرة المشروع حتى التسليم.</p>
+      <p class="hero-sub">كل مبنى في هذه المدينة مشروع نفّذناه. مرّر على أي مبنى وافتحه.</p>
     </div>
-    <div class="wrap" style="position:relative;z-index:2;width:100%">
-      <dl class="hero-stats">
-        <div><dd data-count="10">10</dd><dt>عام من الخبرة</dt></div>
-        <div><dd data-count="200">200</dd><dt>المشاريع المنجزة</dt></div>
-        <div><dd data-count="15">15</dd><dt>الموظفين والخبراء</dt></div>
-        <div><dd data-count="14">14</dd><dt>المشاريع الحالية</dt></div>
-      </dl>
-    </div>
+    <div class="city"><svg class="skyline" id="skyline" role="group" aria-label="مدينة مشاريع أماكن المتحدة"></svg></div>
+    <div class="caption"><div class="wrap" style="display:flex;justify-content:space-between;gap:16px;width:100%"><span id="cap"><b>أماكن</b> — اسم شركتنا يعني «أماكن»، وهذه مدينة أماكننا.</span><small id="capN">16 PROJECTS</small></div></div>
   </section>
 
+  <div class="wrap">
+    <dl class="numbers">
+      <div><dd data-count="10">10</dd><dt>عام من الخبرة</dt></div>
+      <div><dd data-count="200">200</dd><dt>المشاريع المنجزة</dt></div>
+      <div><dd data-count="15">15</dd><dt>الموظفين والخبراء</dt></div>
+      <div><dd data-count="14">14</dd><dt>المشاريع الحالية</dt></div>
+    </dl>
+  </div>
+
   <section class="statement wrap" id="about">
-    <p class="label">ABOUT US — من نحن</p>
+    <p class="sec-label">ABOUT US — من نحن</p>
     <p class="big" id="bigText">مؤسسة أماكن المتحدة للمقاولات العامة تعمل بروح مهنية عالية، متخصصة في تنفيذ المشاريع العمرانية بمختلف أنواعها.</p>
     <p class="more rv">نقدم خدمات مقاولات شاملة من التصميم إلى التنفيذ والتسليم، مع فريق متخصص يمتلك خبرة واسعة في تنفيذ المشاريع بدقة وجودة عالية.</p>
   </section>
 
-  <section class="services" id="services">
-    <div class="wrap">
-      <div class="sec-head rv">
-        <h2>كل ما يحتاجه مشروعك،<br>في مكان واحد.</h2>
-        <p>حلول إنشائية متخصصة تغطي مختلف مراحل المشاريع، من الأعمال الأساسية حتى التسليم.</p>
-      </div>
-      <div class="svc-wrap">
-        <ol class="svc-list" id="svcList"></ol>
-        <div class="svc-pic" id="svcPic" aria-hidden="true"></div>
-      </div>
+  <section class="wrap" id="services">
+    <div class="sec-head rv"><h2>كل ما يحتاجه مشروعك،<br>في مكان واحد.</h2><p>سبعة طوابق، سبع خدمات. مرّر على أي طابق ليضيء.</p></div>
+    <div class="svc-wrap">
+      <svg class="tower" id="tower" viewBox="0 0 300 560" aria-hidden="true"></svg>
+      <ol class="svc-list" id="svcList"></ol>
     </div>
   </section>
 
   <section class="projects wrap" id="projects">
-    <div class="sec-head rv">
-      <h2>مشاريع تتحدث<br>عن جودة عملنا.</h2>
-      <p>اضغط على أي مشروع لعرض صور التنفيذ.</p>
-    </div>
+    <div class="sec-head rv"><h2>مشاريع تتحدث<br>عن جودة عملنا.</h2><p>اضغط على أي مشروع لعرض صور التنفيذ.</p></div>
     <div class="tabs" id="tabs" role="group" aria-label="تصفية المشاريع">
       <button type="button" data-cat="all" aria-pressed="true">الكل</button>
       <button type="button" data-cat="towers" aria-pressed="false">أبراج وفنادق</button>
@@ -74,19 +72,16 @@
     <ul class="plist" id="plist"></ul>
   </section>
 
-  <section class="values" id="values">
-    <img class="values-bg" src="../assets/img/projects/p16/01.jpg" alt="" loading="lazy">
-    <div class="wrap">
-      <div class="sec-head rv"><h2>معاييرنا تصنع الفرق.</h2><p style="color:#C3D3E8">نضع الجودة والثقة والخبرة في قلب كل مشروع نقوم بتنفيذه.</p></div>
-      <div class="vgrid">
-        <article class="rv"><b>01</b><h3>حلول متكاملة</h3><p>نقدم خدمات مقاولات شاملة من التصميم إلى التنفيذ والتسليم.</p></article>
-        <article class="rv"><b>02</b><h3>خبرة موثوقة</h3><p>فريق متخصص يمتلك خبرة واسعة في تنفيذ المشاريع بدقة وجودة عالية.</p></article>
-        <article class="rv"><b>03</b><h3>دعم فني متخصص</h3><p>فريق خبرائنا جاهز لتقديم الحلول والنصائح الفنية لجميع احتياجاتك الإنشائية.</p></article>
-      </div>
+  <section class="wrap" id="values">
+    <div class="sec-head rv"><h2>معاييرنا تصنع الفرق.</h2><p>نضع الجودة والثقة والخبرة في قلب كل مشروع نقوم بتنفيذه.</p></div>
+    <div class="vgrid">
+      <article class="rv"><b>01</b><h3>حلول متكاملة</h3><p>نقدم خدمات مقاولات شاملة من التصميم إلى التنفيذ والتسليم.</p></article>
+      <article class="rv"><b>02</b><h3>خبرة موثوقة</h3><p>فريق متخصص يمتلك خبرة واسعة في تنفيذ المشاريع بدقة وجودة عالية.</p></article>
+      <article class="rv"><b>03</b><h3>دعم فني متخصص</h3><p>فريق خبرائنا جاهز لتقديم الحلول والنصائح الفنية لجميع احتياجاتك الإنشائية.</p></article>
     </div>
   </section>
 
-  <section class="partners wrap" id="partners">
+  <section class="wrap" id="partners">
     <div class="sec-head rv"><h2>شركاء في النجاح.</h2><p>نعتز بشراكاتنا ونسعى دائمًا لبناء علاقات عمل مستدامة.</p></div>
     <div class="plogos">
       <div><img src="https://hasien.com/wp-content/uploads/2025/12/IMG_3341.jpg" alt="MOBCO Construction" loading="lazy"></div>
@@ -97,16 +92,14 @@
     </div>
   </section>
 
-  <section class="contact" id="contact">
-    <div class="wrap">
-      <h2 class="rv">عندك مشروع؟<br>خلّينا نبنيه سوا.</h2>
-      <a class="mail" href="mailto:unamco@gmail.com">unamco@gmail.com</a>
-      <dl class="cgrid">
-        <div><dt>Phone</dt><dd><a class="l" href="tel:+966114450211" dir="ltr">+966 11 445 0211</a><a class="l" href="tel:+966532175302" dir="ltr">+966 53 217 5302</a></dd></div>
-        <div><dt>Address</dt><dd>الرياض <bdi dir="ltr">13211 - 7673</bdi>، المملكة العربية السعودية</dd></div>
-        <div><dt>Registration</dt><dd class="l" dir="ltr">C.R. 1010174589<br>C.M 119877</dd></div>
-      </dl>
-    </div>
+  <section class="contact wrap" id="contact">
+    <h2 class="rv">عندك مشروع؟<br>خلّينا نبنيه سوا.</h2>
+    <a class="mail" href="mailto:unamco@gmail.com">unamco@gmail.com</a>
+    <dl class="cgrid">
+      <div><dt>Phone</dt><dd><a class="l" href="tel:+966114450211" dir="ltr">+966 11 445 0211</a><a class="l" href="tel:+966532175302" dir="ltr">+966 53 217 5302</a></dd></div>
+      <div><dt>Address</dt><dd>الرياض <bdi dir="ltr">13211 - 7673</bdi>، المملكة العربية السعودية</dd></div>
+      <div><dt>Registration</dt><dd class="l" dir="ltr">C.R. 1010174589<br>C.M 119877</dd></div>
+    </dl>
   </section>
 </main>
 
@@ -116,7 +109,6 @@
 </footer>
 
 <div class="float" id="float" aria-hidden="true"><img alt=""></div>
-
 <nav class="ver" aria-label="النسخ"><a href="../">النسخة أ</a><a href="./" aria-current="page">النسخة ب</a></nav>
 
 <dialog id="imageDialog" aria-labelledby="galleryTitle">
