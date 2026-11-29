@@ -77,24 +77,30 @@
   requestAnimationFrame(loop);
 
   /* ---- فهرس المشاريع ---- */
-  const plist = $('#plist'), fl = $('#float'), flImg = $('img', fl);
+  const plist = $('#track'), fl = { classList: { remove() {} } };
   const render = arr => {
-    plist.innerHTML = arr.map((p, i) => `<li><button type="button" class="prow" data-open="${projects.indexOf(p)}" aria-label="عرض صور ${p.name}">
-      <span class="n">${p2(i + 1)}</span><img class="thumb" src="${IMG}p${p2(p.id)}/t01.jpg" alt="" loading="lazy">
-      <span class="t">${p.name}</span><span class="c">${p.client}</span><span class="p">${p.place}</span><span class="k">${p.count > 1 ? p.count + ' PHOTOS' : '1 PHOTO'}</span></button></li>`).join('');
+    plist.innerHTML = arr.map((p, i) => `<li><button type="button" class="pc" data-open="${projects.indexOf(p)}" aria-label="عرض صور ${p.name}">
+      <img src="${IMG}p${p2(p.id)}/cover.jpg" alt="" loading="lazy"><span class="pn">${p2(i + 1)}</span>
+      <span class="pi"><b>${p.name}</b><i>${p.client} · ${p.place}</i><em>${p.count > 1 ? p.count + ' PHOTOS' : '1 PHOTO'}</em></span></button></li>`).join('');
+    plist.scrollLeft = 0; upd();
   };
+  const upd = () => { const c = [...plist.children]; if (!c.length) return; const mid = plist.getBoundingClientRect().left + plist.clientWidth / 2; let k = 0, d = 1e9;
+    c.forEach((el, i) => { const r = el.getBoundingClientRect(), x = Math.abs(r.left + r.width / 2 - mid); if (x < d) { d = x; k = i; } });
+    $('#rPos').textContent = `${p2(k + 1)} / ${p2(c.length)}`; };
+  plist.addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true });
+  const step = dir => plist.scrollBy({ left: dir * Math.min(plist.clientWidth * .6, 520), behavior: 'smooth' });
+  $('#rPrev').onclick = () => step(1); $('#rNext').onclick = () => step(-1);
+  plist.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } });
+  { let down = false, sx = 0, sl = 0, moved = 0;
+    plist.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; moved = 0; sx = e.clientX; sl = plist.scrollLeft; });
+    addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx)); plist.classList.add('drag'); plist.scrollLeft = sl - dx; });
+    addEventListener('pointerup', () => { down = false; plist.classList.remove('drag'); });
+    plist.addEventListener('click', e => { if (moved > 6) { e.stopImmediatePropagation(); e.preventDefault(); moved = 0; } }, true); }
   render(projects);
   $$('#tabs button').forEach(b => b.addEventListener('click', () => {
     $$('#tabs button').forEach(x => x.setAttribute('aria-pressed', x === b));
     render(b.dataset.cat === 'all' ? projects : projects.filter(p => p.cat === b.dataset.cat));
   }));
-  if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
-    let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
-    const loop = () => { cx += (tx - cx) * .18; cy += (ty - cy) * .18; fl.style.left = cx + 'px'; fl.style.top = cy + 'px'; raf = requestAnimationFrame(loop); };
-    plist.addEventListener('pointermove', e => { tx = e.clientX - 40; ty = e.clientY; if (!raf) { cx = tx; cy = ty; loop(); } });
-    plist.addEventListener('pointerover', e => { const b = e.target.closest('[data-open]'); if (!b) return; flImg.src = `${IMG}p${p2(projects[+b.dataset.open].id)}/cover.jpg`; fl.classList.add('on'); });
-    plist.addEventListener('pointerleave', () => { fl.classList.remove('on'); cancelAnimationFrame(raf); raf = 0; });
-  }
 
   /* معرض الصور */
   const dlg = $('#imageDialog'), bigImg = $('#largeImage'), thumbs = $('#galleryThumbs');
