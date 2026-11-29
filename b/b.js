@@ -102,6 +102,9 @@
     render(b.dataset.cat === 'all' ? projects : projects.filter(p => p.cat === b.dataset.cat));
   }));
 
+  const fc = $$('#facets li');
+  fc.forEach(li => { const on = () => { fc.forEach(x => x.classList.toggle('on', x === li)); }; li.addEventListener('mouseenter', on); li.addEventListener('focus', on); li.addEventListener('click', on); });
+
   /* معرض الصور */
   const dlg = $('#imageDialog'), bigImg = $('#largeImage'), thumbs = $('#galleryThumbs');
   let gp = null, gi = 0;
