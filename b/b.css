@@ -268,3 +268,20 @@ footer{background:var(--ink)}
 .end-grid a{text-decoration:none}.end-grid .l{display:block;direction:ltr}
 @media (max-width:960px){.end-grid{grid-template-columns:1fr;gap:20px}}
 @media (prefers-reduced-motion:reduce){.ring{animation:none}}
+
+/* ===== لوحة ألوان جديدة: درجات الكحلي + أبيض بارد، بدون الكريمي والأزرق الصارخ ===== */
+:root{--ink:#071E3F;--deep:#050D1F}
+.rest{background:#071E3F}
+#about{background:#071E3F}
+.reel-sec{background:linear-gradient(180deg,#071E3F,#0B2D5B 60%,#0B2D5B);padding-bottom:clamp(60px,8vw,110px)}
+.std{background:#EAF0F7}
+.ptn{background:#FFFFFF}
+.lgrow li{background:#F4F7FB;border-color:rgba(11,45,91,.12)}
+.end{background:linear-gradient(180deg,#0B2D5B,#071E3F)}
+.end::before{background:none}
+.end-k{color:var(--gold)}.end-grid dt{color:var(--gold)}
+.end h2{color:#fff}
+.seal{background:var(--blue)}.seal:hover{background:#1A8CE8}.arw{color:#fff}
+.end-mail:hover{color:var(--gold);border-color:var(--gold)}
+.end-grid{border-color:rgba(255,255,255,.2)}
+footer{background:#050D1F}
