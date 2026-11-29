@@ -102,8 +102,13 @@
     render(b.dataset.cat === 'all' ? projects : projects.filter(p => p.cat === b.dataset.cat));
   }));
 
-  const fc = $$('#facets li');
-  fc.forEach(li => { const on = () => { fc.forEach(x => x.classList.toggle('on', x === li)); }; li.addEventListener('mouseenter', on); li.addEventListener('focus', on); li.addEventListener('click', on); });
+  const std = $('#values'), sn = $('#stdNum'), st = $$('#stdTxt .a'), tk = $$('.std-ticks i');
+  let si = -1;
+  const stdLoop = () => { const r = std.getBoundingClientRect(), mx = r.height - innerHeight; if (r.bottom > 0 && r.top < innerHeight) {
+    const p = Math.min(.999, Math.max(0, -r.top / mx)), k = Math.min(2, Math.floor(p * 3));
+    if (k !== si) { si = k; sn.textContent = '0' + (k + 1); sn.classList.remove('sw'); void sn.offsetWidth; sn.classList.add('sw');
+      st.forEach((el, i) => el.classList.toggle('on', i >> 1 === k)); tk.forEach((t, i) => t.classList.toggle('on', i <= k)); } } };
+  addEventListener('scroll', stdLoop, { passive: true }); stdLoop();
 
   /* معرض الصور */
   const dlg = $('#imageDialog'), bigImg = $('#largeImage'), thumbs = $('#galleryThumbs');
