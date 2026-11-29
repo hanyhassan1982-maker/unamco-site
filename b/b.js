@@ -110,6 +110,8 @@
       st.forEach((el, i) => el.classList.toggle('on', i >> 1 === k)); tk.forEach((t, i) => t.classList.toggle('on', i <= k)); } } };
   addEventListener('scroll', stdLoop, { passive: true }); stdLoop();
 
+  { const r = $('#ring'); if (r) { const t = [...r.dataset.t]; r.innerHTML = t.map((ch, i) => `<i style="transform:rotate(${(i * 360 / t.length).toFixed(2)}deg)">${ch === ' ' ? '&nbsp;' : ch}</i>`).join(''); } }
+
   /* معرض الصور */
   const dlg = $('#imageDialog'), bigImg = $('#largeImage'), thumbs = $('#galleryThumbs');
   let gp = null, gi = 0;
