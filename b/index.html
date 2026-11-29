@@ -4,101 +4,87 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#F3F0E8">
-<title>UNAMCO | النسخة ب – ملف المخططات</title>
+<meta name="theme-color" content="#D8E4F2">
+<title>UNAMCO | النسخة ب – نبنيه أمامك</title>
 <link rel="icon" type="image/svg+xml" href="../assets/img/unamco-symbol.svg">
-<link rel="stylesheet" href="b.css">
+<link rel="stylesheet" href="b.css?v=4">
 <script>document.documentElement.className='js'</script>
 </head>
 <body>
 <a class="skip" href="#main">تخطي إلى المحتوى</a>
+<div class="bg" id="bg" aria-hidden="true"></div>
+<canvas class="gl" id="gl" aria-hidden="true"></canvas>
 <header class="hd" id="hd">
   <a class="brand" href="#top" aria-label="UNAMCO - الرئيسية"><img src="../assets/img/unamco-logo.svg" alt="UNAMCO" width="84" height="44"></a>
-  <nav id="nav" aria-label="القائمة الرئيسية"><a href="#about">من نحن</a><a href="#services">خدماتنا</a><a href="#projects">مشاريعنا</a><a href="#values">معاييرنا</a><a href="#partners">شركاؤنا</a></nav>
+  <nav id="nav" aria-label="القائمة الرئيسية"><a href="#story">كيف نبني</a><a href="#about">من نحن</a><a href="#projects">مشاريعنا</a><a href="#values">معاييرنا</a><a href="#partners">شركاؤنا</a></nav>
   <a class="cta" href="#contact">تواصل معنا</a>
   <button class="menu-btn" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false"><span></span><span></span></button>
 </header>
+<div class="hud" id="hud" aria-hidden="true"><span id="hudT">00 · START</span><span class="bar"><i id="hudBar"></i></span></div>
 <main id="main">
-  <section class="wrap hero" id="top">
-    <div>
-      <p class="tag">UNAMCO · DRAWING SET · RIYADH</p>
+  <section class="story" id="story">
+    <div class="step hero in" style="--p:0"><div class="wrap"><div class="hero-copy" id="top">
+      <span class="tag">UNAMCO · BUILDING STRONGER TOGETHER</span>
       <h1>نبني بثقة.<span>وننجز بإتقان.</span></h1>
-      <p class="hero-sub">حلول متكاملة للإنشاءات والأعمال الكهروميكانيكية وأنظمة السلامة، من أول فكرة المشروع حتى التسليم.</p>
-      <div class="hero-links"><a class="btn solid" href="#projects">استكشف مشاريعنا</a><a class="btn" href="#services">خدماتنا</a></div>
-    </div>
-    <div class="draw-wrap">
-      <svg class="draw" id="draw" viewBox="0 0 440 640" role="img" aria-label="رسم معماري لبرج"></svg>
-      <figure class="plate"><img src="../assets/img/projects/p07/cover.jpg" alt="فندق هيلتون الرياض"><figcaption class="tag">PLATE 01 — HILTON RIYADH</figcaption></figure>
-    </div>
-    <dl class="title-block">
-      <div><dd data-count="10">10</dd><dt>عام من الخبرة</dt></div>
-      <div><dd data-count="200">200</dd><dt>المشاريع المنجزة</dt></div>
-      <div><dd data-count="15">15</dd><dt>الموظفين والخبراء</dt></div>
-      <div><dd data-count="14">14</dd><dt>المشاريع الحالية</dt></div>
-    </dl>
+      <p>مؤسسة أماكن المتحدة للمقاولات العامة. مرّر لأسفل وشاهد كيف نبني، من الأرض الفاضية حتى التسليم.</p>
+      <div class="scrollhint"><i></i>SCROLL TO BUILD</div>
+    </div></div></div>
+  <div class="step" style="--p:0.13"><div class="wrap"><div class="card"><span class="tag">01 · SITE</span><h3>الموقع والبنية التحتية</h3><ul><li>أعمال البنية التحتية وتسوية المواقع</li><li>إدارة وتنظيم مواقع المشاريع</li></ul></div></div></div>
+  <div class="step" style="--p:0.35"><div class="wrap"><div class="card"><span class="tag">02 · STRUCTURE</span><h3>الهيكل الإنشائي</h3><ul><li>أعمال الهيكل الإنشائي والخرسانة</li><li>إنشاء المباني السكنية والتجارية</li></ul></div></div></div>
+  <div class="step" style="--p:0.55"><div class="wrap"><div class="card"><span class="tag">03 · FAÇADE</span><h3>الواجهات والتأهيل</h3><p>من الواجهة إلى آخر تفصيلة تشطيب.</p><ul><li>الصيانة والترميم والتأهيل</li></ul></div></div></div>
+  <div class="step" style="--p:0.7"><div class="wrap"><div class="card"><span class="tag">04 · ELECTRO-MECHANICAL</span><h3>الإلكتروميكانيكال</h3><p>كل كابل ومسار في مكانه الصحيح.</p><ul><li>أعمال الإلكتروميكانيكال</li></ul></div></div></div>
+  <div class="step" style="--p:0.82"><div class="wrap"><div class="card"><span class="tag">05 · SAFETY</span><h3>أنظمة السلامة</h3><p>حماية الناس والمبنى قبل التسليم.</p><ul><li>أعمال أنظمة السلامة</li></ul></div></div></div>
+  <div class="step" style="--p:1"><div class="wrap"><div class="card"><span class="tag">06 · HANDOVER</span><h3>التسليم</h3><p>مشروع كامل بجودة عالية، وجاهز للتشغيل.</p></div></div></div>
   </section>
 
-  <section class="wrap sheet about" id="about">
-    <div class="stamp"><b>SHEET 02</b><span class="tag">ABOUT</span></div>
-    <div>
+  <div class="rest">
+    <section class="s wrap" id="about">
+      <p class="sec-label">DELIVERED — من نحن</p>
       <p class="big" id="bigText">مؤسسة أماكن المتحدة للمقاولات العامة تعمل بروح مهنية عالية، متخصصة في تنفيذ المشاريع العمرانية بمختلف أنواعها.</p>
       <p class="more rv">نقدم خدمات مقاولات شاملة من التصميم إلى التنفيذ والتسليم، مع فريق متخصص يمتلك خبرة واسعة في تنفيذ المشاريع بدقة وجودة عالية.</p>
-    </div>
-    <figure class="frame rv"><img src="../assets/img/projects/p03/01.jpg" alt="برج كافد" loading="lazy"><figcaption class="tag"><span>PLATE 02</span><span>KAFD · RIYADH</span></figcaption></figure>
-  </section>
-
-  <section class="wrap sheet" id="services">
-    <div class="stamp"><b>SHEET 03</b><span class="tag">SCOPE OF WORK</span></div>
-    <div class="head2 rv"><h2 class="t">كل ما يحتاجه مشروعك،<br>في مكان واحد.</h2><p>حلول إنشائية متخصصة تغطي مختلف مراحل المشاريع، من الأعمال الأساسية حتى التسليم.</p></div>
-    <ol class="svc-table" id="svcList"></ol>
-  </section>
-
-  <section class="wrap sheet" id="projects">
-    <div class="stamp"><b>SHEET 04</b><span class="tag">DRAWING LIST</span></div>
-    <div class="head2 rv"><h2 class="t">مشاريع تتحدث<br>عن جودة عملنا.</h2><p>اضغط على أي مشروع لعرض صور التنفيذ.</p></div>
-    <div class="tabs" id="tabs" role="group" aria-label="تصفية المشاريع">
-      <button type="button" data-cat="all" aria-pressed="true">الكل</button><button type="button" data-cat="towers" aria-pressed="false">أبراج وفنادق</button>
-      <button type="button" data-cat="public" aria-pressed="false">مبانٍ عامة ومؤسسية</button><button type="button" data-cat="industrial" aria-pressed="false">مصانع ومطابخ</button>
-    </div>
-    <ul class="plist" id="plist"></ul>
-  </section>
-
-  <section class="wrap sheet" id="values">
-    <div class="stamp"><b>SHEET 05</b><span class="tag">STANDARDS</span></div>
-    <div class="head2 rv"><h2 class="t">معاييرنا تصنع الفرق.</h2><p>نضع الجودة والثقة والخبرة في قلب كل مشروع نقوم بتنفيذه.</p></div>
-    <div class="vgrid">
-      <article class="rv"><b>01</b><h3>حلول متكاملة</h3><p>نقدم خدمات مقاولات شاملة من التصميم إلى التنفيذ والتسليم.</p></article>
-      <article class="rv"><b>02</b><h3>خبرة موثوقة</h3><p>فريق متخصص يمتلك خبرة واسعة في تنفيذ المشاريع بدقة وجودة عالية.</p></article>
-      <article class="rv"><b>03</b><h3>دعم فني متخصص</h3><p>فريق خبرائنا جاهز لتقديم الحلول والنصائح الفنية لجميع احتياجاتك الإنشائية.</p></article>
-    </div>
-  </section>
-
-  <section class="wrap sheet" id="partners">
-    <div class="stamp"><b>SHEET 06</b><span class="tag">PARTNERS</span></div>
-    <div class="head2 rv"><h2 class="t">شركاء في النجاح.</h2><p>نعتز بشراكاتنا ونسعى دائمًا لبناء علاقات عمل مستدامة.</p></div>
-    <div class="plogos">
-      <div><img src="https://hasien.com/wp-content/uploads/2025/12/IMG_3341.jpg" alt="MOBCO Construction" loading="lazy"></div>
-      <div><img src="https://hasien.com/wp-content/uploads/2025/12/IMG_3342.png" alt="SMC Hospitals" loading="lazy"></div>
-      <div><img src="https://hasien.com/wp-content/uploads/2025/12/IMG_3343.png" alt="الشرق للخرسانة الجاهزة" loading="lazy"></div>
-      <div><img src="https://hasien.com/wp-content/uploads/2025/12/IMG_3344.jpg" alt="Saudi Controls Limited" loading="lazy"></div>
-      <div><img src="https://hasien.com/wp-content/uploads/2025/12/IMG_3345.png" alt="Buro Happold" loading="lazy"></div>
-    </div>
-  </section>
-
-  <section class="sheet contact" id="contact">
-    <div class="wrap" style="position:relative">
-      <div class="stamp"><b>SHEET 07</b><span class="tag">CONTACT</span></div>
-      <h2 class="rv" style="padding-top:60px">عندك مشروع؟<br>خلّينا نبنيه سوا.</h2>
+      <dl class="numbers">
+        <div><dd data-count="10">10</dd><dt>عام من الخبرة</dt></div><div><dd data-count="200">200</dd><dt>المشاريع المنجزة</dt></div>
+        <div><dd data-count="15">15</dd><dt>الموظفين والخبراء</dt></div><div><dd data-count="14">14</dd><dt>المشاريع الحالية</dt></div>
+      </dl>
+    </section>
+    <section class="s wrap" id="projects">
+      <div class="sec-head rv"><h2>مشاريع تتحدث<br>عن جودة عملنا.</h2><p>اضغط على أي مشروع لعرض صور التنفيذ.</p></div>
+      <div class="tabs" id="tabs" role="group" aria-label="تصفية المشاريع">
+        <button type="button" data-cat="all" aria-pressed="true">الكل</button><button type="button" data-cat="towers" aria-pressed="false">أبراج وفنادق</button>
+        <button type="button" data-cat="public" aria-pressed="false">مبانٍ عامة ومؤسسية</button><button type="button" data-cat="industrial" aria-pressed="false">مصانع ومطابخ</button>
+      </div>
+      <ul class="plist" id="plist"></ul>
+    </section>
+    <section class="s wrap" id="values">
+      <div class="sec-head rv"><h2>معاييرنا تصنع الفرق.</h2><p>نضع الجودة والثقة والخبرة في قلب كل مشروع نقوم بتنفيذه.</p></div>
+      <div class="vgrid">
+        <article class="rv"><b>01</b><h3>حلول متكاملة</h3><p>نقدم خدمات مقاولات شاملة من التصميم إلى التنفيذ والتسليم.</p></article>
+        <article class="rv"><b>02</b><h3>خبرة موثوقة</h3><p>فريق متخصص يمتلك خبرة واسعة في تنفيذ المشاريع بدقة وجودة عالية.</p></article>
+        <article class="rv"><b>03</b><h3>دعم فني متخصص</h3><p>فريق خبرائنا جاهز لتقديم الحلول والنصائح الفنية لجميع احتياجاتك الإنشائية.</p></article>
+      </div>
+    </section>
+    <section class="s wrap" id="partners">
+      <div class="sec-head rv"><h2>شركاء في النجاح.</h2><p>نعتز بشراكاتنا ونسعى دائمًا لبناء علاقات عمل مستدامة.</p></div>
+      <div class="plogos">
+        <div><img src="https://hasien.com/wp-content/uploads/2025/12/IMG_3341.jpg" alt="MOBCO Construction" loading="lazy"></div>
+        <div><img src="https://hasien.com/wp-content/uploads/2025/12/IMG_3342.png" alt="SMC Hospitals" loading="lazy"></div>
+        <div><img src="https://hasien.com/wp-content/uploads/2025/12/IMG_3343.png" alt="الشرق للخرسانة الجاهزة" loading="lazy"></div>
+        <div><img src="https://hasien.com/wp-content/uploads/2025/12/IMG_3344.jpg" alt="Saudi Controls Limited" loading="lazy"></div>
+        <div><img src="https://hasien.com/wp-content/uploads/2025/12/IMG_3345.png" alt="Buro Happold" loading="lazy"></div>
+      </div>
+    </section>
+    <section class="s wrap contact" id="contact">
+      <h2 class="rv">عندك مشروع؟<br>خلّينا نبنيه سوا.</h2>
       <a class="mail" href="mailto:unamco@gmail.com">unamco@gmail.com</a>
       <dl class="cgrid">
         <div><dt>Phone</dt><dd><a class="l" href="tel:+966114450211" dir="ltr">+966 11 445 0211</a><a class="l" href="tel:+966532175302" dir="ltr">+966 53 217 5302</a></dd></div>
         <div><dt>Address</dt><dd>الرياض <bdi dir="ltr">13211 - 7673</bdi>، المملكة العربية السعودية</dd></div>
         <div><dt>Registration</dt><dd class="l" dir="ltr">C.R. 1010174589<br>C.M 119877</dd></div>
       </dl>
-    </div>
-  </section>
+    </section>
+  </div>
 </main>
-<footer><div class="wrap row"><span>© <span id="year"></span> UNAMCO | مؤسسة أماكن المتحدة للمقاولات العامة. جميع الحقوق محفوظة.</span><a href="#top">العودة للأعلى</a></div><div class="bar" aria-hidden="true"></div></footer>
+<footer><div class="wrap row"><span>© <span id="year"></span> UNAMCO | مؤسسة أماكن المتحدة للمقاولات العامة. جميع الحقوق محفوظة.</span><a href="#story">العودة للبداية</a></div><div class="fbar" aria-hidden="true"></div></footer>
 <div class="float" id="float" aria-hidden="true"><img alt=""></div>
 <nav class="ver" aria-label="النسخ"><a href="../">النسخة أ</a><a href="./" aria-current="page">النسخة ب</a></nav>
 <dialog id="imageDialog" aria-labelledby="galleryTitle">
@@ -107,6 +93,7 @@
   <div class="gallery-stage"><button id="galleryPrev" class="g-arrow" type="button" aria-label="السابقة">→</button><img id="largeImage" alt=""><button id="galleryNext" class="g-arrow" type="button" aria-label="التالية">←</button></div>
   <div class="gallery-thumbs" id="galleryThumbs"></div>
 </dialog>
-<script src="b.js"></script>
+<script src="scene.js?v=4"></script>
+<script src="b.js?v=4"></script>
 </body>
 </html>
