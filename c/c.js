@@ -41,101 +41,6 @@
   };
   requestAnimationFrame(loop);
 
-  /* ---------- الخدمات ---------- */
-  const services = [
-    ['إنشاء المباني السكنية والتجارية', 'Construction'],
-    ['الصيانة والترميم والتأهيل', 'Restoration'],
-    ['أعمال الهيكل الإنشائي والخرسانة', 'Structure'],
-    ['أعمال البنية التحتية وتسوية المواقع', 'Infrastructure'],
-    ['إدارة وتنظيم مواقع المشاريع', 'Project management'],
-    ['أعمال أنظمة السلامة', 'Safety'],
-    ['أعمال الإلكتروميكانيكال', 'Electro-mechanical']
-  ];
-  /* ---- أيقونات أيزومترية بنفس لغة هيرو النسخة ب: خرسانة، زجاج، رافعة صفراء، مسارات كهروميكانيكا ---- */
-  const S = 9, OY = 80;
-  const iso = (x, y, z) => [(100 + (x - y) * .866 * S).toFixed(1), (OY + (x + y) * .5 * S - z * S).toFixed(1)];
-  const pts = a => a.map(p => iso(...p).join(',')).join(' ');
-  const C = { concrete: ['#D5DBE4', '#A8B1BF', '#7F8999'], glass: ['#9CC4EE', '#5D93D0', '#3B6DB1'], dark: ['#52627B', '#3B4A63', '#2D3A52'] };
-  let n = 0, st = 55;
-  const poly = (a, fill, stroke = 'rgba(255,255,255,.55)') => `<polygon class="s-p" style="--d:${(n++ * st)}ms" points="${pts(a)}" fill="${fill}" stroke="${stroke}" stroke-width=".7" stroke-linejoin="round"/>`;
-  const line = (a, color, w = 1.3, dash = '') => `<polyline class="s-l" pathLength="1" style="--d:${(n++ * st)}ms" points="${pts(a)}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`;
-  const box = (x, y, z, w, d, h, c = C.concrete) => poly([[x, y + d, z], [x + w, y + d, z], [x + w, y + d, z + h], [x, y + d, z + h]], c[1]) +
-    poly([[x + w, y, z], [x + w, y + d, z], [x + w, y + d, z + h], [x + w, y, z + h]], c[2]) +
-    poly([[x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]], c[0]);
-  const wins = (x, y, z, w, d, h, rows, cols) => {            // خطوط نوافذ على الوجهين المرئيين
-    let s = '';
-    for (let r = 1; r < rows; r++) { const zz = z + h * r / rows; s += line([[x, y + d, zz], [x + w, y + d, zz], [x + w, y, zz]], 'rgba(255,255,255,.35)', .6); }
-    for (let c = 1; c < cols; c++) { const xx = x + w * c / cols; s += line([[xx, y + d, z], [xx, y + d, z + h]], 'rgba(255,255,255,.3)', .6); }
-    return s;
-  };
-  const ground = (g = 9) => poly([[0, 0, 0], [g, 0, 0], [g, g, 0], [0, g, 0]], 'rgba(111,192,245,.10)', 'rgba(111,192,245,.45)') +
-    [3, 6].map(k => line([[k, 0, 0], [k, g, 0]], 'rgba(111,192,245,.25)', .5) + line([[0, k, 0], [g, k, 0]], 'rgba(111,192,245,.25)', .5)).join('');
-  const crane = (x, y, h) => line([[x, y, 0], [x, y, h]], '#FFC95C', 1.5) + line([[x + 1.6, y, h], [x - 5.5, y, h]], '#FFC95C', 1.5) +
-    line([[x - 4.2, y, h], [x - 4.2, y, h - 2.2]], '#FFC95C', .9) + line([[x, y, h], [x - 1.2, y, h + 1.2], [x - 3, y, h]], '#FFC95C', .8);
-  const ring = (cx, cy, r, color) => { const [px, py] = iso(cx, cy, 0.05); return `<ellipse class="s-p" style="--d:${(n++ * st)}ms" cx="${px}" cy="${py}" rx="${(r * 1.1 * S).toFixed(1)}" ry="${(r * .64 * S).toFixed(1)}" fill="none" stroke="${color}" stroke-width="1.1"/>`; };
-  const dot = (x, y, z, color) => { const [px, py] = iso(x, y, z); return `<circle class="s-p" style="--d:${(n++ * st)}ms" cx="${px}" cy="${py}" r="1.7" fill="${color}"/>`; };
-  const scenes = [
-    () => ground() + box(1, 1, 0, 2.8, 2.8, 8, C.glass) + wins(1, 1, 0, 2.8, 2.8, 8, 8, 4) + box(5.2, 4.8, 0, 2.6, 2.6, 4.6, C.concrete) + wins(5.2, 4.8, 0, 2.6, 2.6, 4.6, 4, 3),
-    () => ground() + box(1.6, 1.6, 0, 4.2, 4.2, 5.6, C.concrete) + wins(1.6, 1.6, 0, 4.2, 4.2, 5.6, 5, 4) +
-      [0, 1, 2, 3, 4].map(k => line([[1.2, 6.4, k * 1.3], [6.4, 6.4, k * 1.3], [6.4, 1.2, k * 1.3]], '#FFC95C', .9)).join('') +
-      [1.2, 2.9, 4.7, 6.4].map(k => line([[k, 6.4, 0], [k, 6.4, 5.2]], '#FFC95C', .9)).join('') + line([[6.4, 6.4, 0], [6.4, 6.4, 5.2]], '#FFC95C', .9),
-    () => ground() + crane(8.6, .4, 9.5) + [0, 1, 2].map(f => [0, 1, 2].map(i => [0, 1, 2].map(k => box(1.2 + i * 2.2, 1.2 + k * 2.2, f * 2.4 + .25, .35, .35, 2.15, C.concrete)).join('')).join('') +
-      box(1, 1, f * 2.4 + 2.4, 5, 5, .25, C.concrete)).join(''),
-    () => ground() + [1.5, 3, 4.5, 6, 7.5].map(k => line([[k, 0, 0], [k, 9, 0]], 'rgba(255,201,92,.0)', .1)).join('') +
-      line([[2.2, 2.2, 0], [7, 2.2, 0], [7, 7, 0], [2.2, 7, 0], [2.2, 2.2, 0]], '#FFC95C', 1.2, '.05 .03') + box(3, 3, 0, 3.2, 3.2, .6, C.concrete) +
-      line([[0, 4.5, .3], [3, 4.5, .3], [3, 4.5, .3]], '#3DD6FF', 1.6) + line([[6.2, 4.5, .3], [9, 4.5, .3]], '#3DD6FF', 1.6) + line([[4.6, 0, .3], [4.6, 3, .3]], '#FF6A5C', 1.4) + line([[4.6, 6.2, .3], [4.6, 9, .3]], '#FF6A5C', 1.4) + crane(8.2, 1, 6),
-    () => ground() + crane(8.6, .4, 7.5) + box(.8, 5.6, 0, 2.2, 2.2, 5, C.glass) + box(4.6, 1.2, 0, 2.2, 2.2, 3, C.concrete) + box(5.4, 5.4, 0, 2.2, 2.2, 7, C.glass) +
-      line([[1.9, 4.6, .1], [5.7, 4.6, .1], [5.7, 3.6, .1]], '#FFC95C', 1, '.04 .03') + line([[2, 4.6, .1], [2, 3, .1]], '#FFC95C', 1, '.04 .03') + line([[6.5, 4.6, .1], [6.5, 5.4, .1]], '#FFC95C', 1, '.04 .03'),
-    () => ground() + ring(4, 4, 3.8, '#4FC3FF') + ring(4, 4, 2.4, '#4FC3FF') + box(2.6, 2.6, 0, 2.8, 2.8, 6.2, C.glass) + wins(2.6, 2.6, 0, 2.8, 2.8, 6.2, 6, 3) +
-      [[3.2, 5.4, 4.8], [4.6, 5.4, 2.6], [5.4, 3.6, 5.2], [5.4, 4.8, 1.6], [3.8, 5.4, 6.2], [5, 4.2, 6.2]].map(p => dot(...p, '#FF4F4F')).join(''),
-    () => ground() + [0, 1, 2, 3, 4].map(f => box(1.6, 1.6, f * 1.6, 5, 5, .22, C.concrete)).join('') +
-      [0, 1, 2, 3].map(f => line([[2.2, 2.2, f * 1.6 + 1.4], [6, 2.2, f * 1.6 + 1.4], [6, 6, f * 1.6 + 1.4], [2.2, 6, f * 1.6 + 1.4], [2.2, 2.2, f * 1.6 + 1.4]], f % 2 ? '#FFC95C' : '#3DD6FF', 1.3) +
-        line([[3, 3, f * 1.6 + 1.2], [5.2, 3, f * 1.6 + 1.2], [5.2, 5.2, f * 1.6 + 1.2]], '#FF6A5C', 1.1)).join('') +
-      line([[2.2, 6, 0], [2.2, 6, 6.8]], '#3DD6FF', 1.4) + line([[6, 6, 0], [6, 6, 6.8]], '#FFC95C', 1.4)
-  ];
-  const board = $('#servicesBoard');
-  const iconSvg = (i, cls) => { n = 0; st = 0; scenes[i](); st = Math.min(55, 1000 / n); n = 0; return `<svg class="${cls}" viewBox="0 0 200 170" aria-hidden="true">${scenes[i]()}</svg>`; };
-  const bigIcon = i => iconSvg(i, 'svc-big');
-  board.innerHTML = `
-    <div class="svc-list" role="tablist" aria-orientation="vertical" aria-label="خدمات أماكن المتحدة">
-      ${services.map(([name, en], i) => `
-        <button type="button" class="svc-row" role="tab" id="svc-tab-${i}" aria-selected="${i === 0}" aria-controls="svc-panel" tabindex="${i === 0 ? 0 : -1}" data-i="${i}">
-          ${iconSvg(i, 'svc-ico')}
-          <span class="svc-name">${name}</span>
-          <span class="svc-en" dir="ltr">${en}</span>
-        </button>`).join('')}
-    </div>
-    <div class="svc-sheet" id="svc-panel" role="tabpanel" aria-labelledby="svc-tab-0">
-      <div class="svc-art">
-        <div class="svc-draw" id="svcDraw">${bigIcon(0)}</div>
-        <div class="svc-dim" aria-hidden="true"></div>
-      </div>
-      <div class="svc-title-block">
-        <div class="svc-tb-name"><strong id="svcName">${services[0][0]}</strong><span id="svcEn" dir="ltr">${services[0][1]}</span></div>
-        <svg class="svc-tb-mark" viewBox="60 8 220 125" aria-hidden="true"><path d="M75 122 L143 19 L165 51 L119 122 Z" fill="#F4FAFF"/><path d="M141 122 L175 70 L196 104 L183 122 Z" fill="#A7A9AC"/><path d="M153 19 L198 19 L264 122 L218 122 Z" fill="#0078D4"/></svg>
-      </div>
-    </div>`;
-
-  const rows = [...board.querySelectorAll('.svc-row')];
-  const panel = $('#svc-panel'), draw = $('#svcDraw');
-  const select = (i, focus = false) => {
-    rows.forEach((r, k) => { r.setAttribute('aria-selected', String(k === i)); r.tabIndex = k === i ? 0 : -1; });
-    panel.setAttribute('aria-labelledby', `svc-tab-${i}`);
-    $('#svcName').textContent = services[i][0];
-    $('#svcEn').textContent = services[i][1];
-    draw.innerHTML = bigIcon(i);                       // إعادة إدراج العنصر تعيد تشغيل حركة الرسم
-    if (focus) rows[i].focus();
-  };
-  rows.forEach((r, i) => {
-    r.addEventListener('click', () => select(i));
-    r.addEventListener('focus', () => { if (r.getAttribute('aria-selected') !== 'true') select(i); });
-    if (matchMedia('(hover:hover) and (min-width:901px)').matches) r.addEventListener('pointermove', () => { if (r.getAttribute('aria-selected') !== 'true') select(i); });
-    r.addEventListener('keydown', e => {
-      const k = { ArrowDown: 1, ArrowUp: -1 }[e.key];
-      if (k) { e.preventDefault(); select((i + k + rows.length) % rows.length, true); }
-    });
-  });
-
   /* ---------- المشاريع (صور العميل الحقيقية) ---------- */
   // id = رقم المجلد داخل assets/img/projects ، count = عدد صور المعرض
   const projects = [
@@ -312,7 +217,7 @@
   }
 
   /* ---------- برج التنقل: مبنى يرتفع مع التمرير (كل دور = قسم) ---------- */
-  const floors = [['home', 'الرئيسية'], ['about', 'من نحن'], ['services', 'خدماتنا'], ['projects', 'مشاريعنا'], ['values', 'معاييرنا'], ['partners', 'شركاؤنا'], ['contact', 'تواصل معنا']];
+  const floors = [['home', 'الرئيسية'], ['about', 'من نحن'], ['projects', 'مشاريعنا'], ['values', 'معاييرنا'], ['partners', 'شركاؤنا'], ['contact', 'تواصل معنا']];
   const tower = document.createElement('nav');
   tower.className = 'tower';
   tower.setAttribute('aria-label', 'أقسام الصفحة');
