@@ -1,5 +1,5 @@
-@font-face{font-family:"Reem Kufi";font-weight:700;font-display:swap;src:url(reem-kufi-arabic-700-normal.woff2) format("woff2")}
-.c-page .logo-name{font:700 1.3rem/1.2 "Reem Kufi",var(--font-head);letter-spacing:0}
+@font-face{font-family:"Readex Pro";font-weight:700;font-display:swap;src:url(readex-pro-arabic-700-normal.woff2) format("woff2")}
+.c-page .logo-name{font:700 1.05rem/1.2 "Readex Pro",var(--font-head);white-space:nowrap;letter-spacing:0}
 /* النسخة ج: هيرو "الموقع يُبنى أمامك" داخل إطار + بقية تصميم النسخة أ */
 :root{--c-gold:#FFC95C;--c-ink:#07152B;--hd-bg:#fff;--hd-fg:#0B2D5B;--hd-mute:#5A6B84;--hd-line:rgba(11,45,91,.14);--c-pg:0}
 :where(.c-page main > section,.c-page footer){position:relative;z-index:3;background-color:#fff}
