@@ -5,41 +5,66 @@
 
   document.body.classList.add('intro-finished');
 
-  /* ---- القصة: التمرير = زمن البناء ---- */
-  const story = $('#home'), bg = $('#cbg'), hud = $('#hud'), hudT = $('#hudT'), hudBar = $('#hudBar');
+  /* ---- القصة: التمرير = زمن البناء (داخل إطار) ---- */
+  const story = $('#home'), frame = $('#cframe'), bg = $('#cbg'), hud = $('#hud'), hudT = $('#hudT'), hudBar = $('#hudBar');
   const steps = $$('.c-step', story);
-  const sio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('in', e.isIntersecting && e.intersectionRatio > .35 || e.target.classList.contains('c-hero') && e.isIntersecting)), { threshold: [0, .35, .6] });
-  steps.forEach(s => sio.observe(s));
+  const stepP = steps.map(s => parseFloat(s.style.getPropertyValue('--p')) || 0);
   const names = [[0, '00 · START'], [.07, '01 · SITE'], [.2, '02 · STRUCTURE'], [.46, '03 · FACADE'], [.62, '04 · ELECTRO-MECHANICAL'], [.76, '05 · SAFETY'], [.88, '06 · HANDOVER']];
   const sky = [[0, '#F3EFE6', '#D8E4F2'], [.45, '#EEF2F6', '#9DB8D8'], [.75, '#F29A5B', '#2A4F8A'], [.9, '#15294F', '#0B1B38'], [1, '#0B2D5B', '#050D1F']];
   const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), mix = (a, b, t) => '#' + a.map((v, i) => Math.round(v + (b[i] - v) * t).toString(16).padStart(2, '0')).join('');
   const skyAt = p => { let i = 0; while (i < sky.length - 2 && p > sky[i + 1][0]) i++; const [p0, a0, b0] = sky[i], [p1, a1, b1] = sky[i + 1], t = Math.min(1, Math.max(0, (p - p0) / (p1 - p0))); return [mix(hex(a0), hex(a1), t), mix(hex(b0), hex(b1), t)]; };
-
-  const reduce = reduceMotion, glEl = $('#gl'), bgEl = $('#cbg');
+  const reduce = reduceMotion;
   let sc = null;
-  try { const cv = $('#gl'); sc = UnamcoScene.createScene(cv); } catch (e) { sc = null; }
-  if (!sc) document.documentElement.classList.add('nogl'); else sc.state.dy = .07;
-  let target = 0, cur = 0;
-  const measure = () => { const r = story.getBoundingClientRect(), max = r.height - innerHeight; target = Math.min(1, Math.max(0, -r.top / max)); return r; };
-  const size = () => { if (sc) sc.resize(innerWidth, innerHeight); };
+  try { sc = UnamcoScene.createScene($('#gl')); } catch (e) { sc = null; }
+  if (!sc) document.documentElement.classList.add('nogl'); else sc.state.dy = .02;
+  let target = 0, cur = 0, lastIn = -1;
+  const T = () => parseFloat(getComputedStyle(frame.parentElement).top) || 0;
+  const measure = () => { const r = story.getBoundingClientRect(), max = r.height - frame.offsetHeight - 0; target = Math.min(1, Math.max(0, (T() - r.top) / max)); return r; };
+  const size = () => { if (sc) sc.resize(frame.clientWidth, frame.clientHeight); };
   addEventListener('resize', size); size();
-  let last = '';
   const loop = t => {
     const r = measure();
-    cur += (target - cur) * (reduce ? 1 : .08); if (Math.abs(target - cur) < .0005) cur = target;
+    cur += (target - cur) * (reduce ? 1 : .1); if (Math.abs(target - cur) < .0005) cur = target;
     const visible = r.bottom > 0 && r.top < innerHeight;
-    if (visible && sc) {
-      sc.state.p = cur; sc.frame(t);
-      const [top, bot] = skyAt(cur); const g = `linear-gradient(to top,${bot},${top})`; if (g !== last) { bg.style.background = `linear-gradient(to bottom,${top},${bot})`; last = g; }
+    if (visible) {
+      const [top, bot] = skyAt(cur);
+      bg.style.background = `linear-gradient(to bottom,${top},${bot})`;
+      story.style.backgroundColor = mix(hex(top), hex('#E4ECF6'), .55 - Math.min(.5, cur * .5));
+      if (cur > .72) story.style.backgroundColor = mix(hex(top), hex('#0B2D5B'), .35);
+      let idx = -1;
+      if (cur < .06) idx = 0; else { let bestD = 9; stepP.forEach((p, i) => { if (i && Math.abs(cur - p) < .085 && Math.abs(cur - p) < bestD) { bestD = Math.abs(cur - p); idx = i; } }); if (cur > .93) idx = steps.length - 1; }
+      if (idx !== lastIn) { steps.forEach((s, i) => s.classList.toggle('in', i === idx)); lastIn = idx; }
+      if (sc) { sc.state.p = cur; sc.frame(t); }
       const night = cur > .72; hud.classList.toggle('night', night);
       let nm = names[0][1]; names.forEach(([a, n]) => { if (cur >= a) nm = n; }); if (hudT.textContent !== nm) hudT.textContent = nm;
       hudBar.style.width = (cur * 100).toFixed(1) + '%';
     }
-    hud.classList.toggle('off', !visible || !sc);
-    glEl.style.visibility = bgEl.style.visibility = visible ? 'visible' : 'hidden';
     requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);
+
+  /* ---- الهيدر يتلوّن حسب ما تحته + شريط التقدّم ---- */
+  const header = $('.header'), rootStyle = document.documentElement.style;
+  const parseRGB = c => (c.match(/[\d.]+/g) || [255, 255, 255, 1]).map(Number);
+  let hdTick = false;
+  const updHeader = () => {
+    hdTick = false;
+    const y = (header.offsetHeight || 76) + 2, els = document.elementsFromPoint(innerWidth / 2, y);
+    let bgc = null;
+    for (const el of els) { if (header.contains(el)) continue; const c = parseRGB(getComputedStyle(el).backgroundColor); if (c.length >= 3 && (c[3] === undefined || c[3] > .2)) { bgc = c; break; } }
+    if (!bgc) bgc = [255, 255, 255, 1];
+    const lum = (.2126 * bgc[0] + .7152 * bgc[1] + .0722 * bgc[2]) / 255, dark = lum < .45;
+    const col = `rgba(${bgc[0]},${bgc[1]},${bgc[2]},.94)`;
+    rootStyle.setProperty('--hd-bg', col);
+    rootStyle.setProperty('--hd-fg', dark ? '#fff' : '#0B2D5B');
+    rootStyle.setProperty('--hd-mute', dark ? 'rgba(255,255,255,.7)' : '#5A6B84');
+    rootStyle.setProperty('--hd-line', dark ? 'rgba(255,255,255,.2)' : 'rgba(11,45,91,.14)');
+    header.classList.toggle('is-dark', dark);
+    const mx = document.documentElement.scrollHeight - innerHeight;
+    rootStyle.setProperty('--c-pg', mx > 0 ? Math.min(1, scrollY / mx).toFixed(4) : 0);
+  };
+  const reqHd = () => { if (!hdTick) { hdTick = true; requestAnimationFrame(updHeader); } };
+  addEventListener('scroll', reqHd, { passive: true }); addEventListener('resize', reqHd); setInterval(updHeader, 400); updHeader();
 
   /* ---------- المشاريع (صور العميل الحقيقية) ---------- */
   // id = رقم المجلد داخل assets/img/projects ، count = عدد صور المعرض
