@@ -20,7 +20,7 @@
   let target = 0, cur = 0, lastIn = -1;
   const T = () => parseFloat(getComputedStyle(frame.parentElement).top) || 0;
   const measure = () => { const r = story.getBoundingClientRect(), max = r.height - frame.offsetHeight - 0; target = Math.min(1, Math.max(0, (T() - r.top) / max)); return r; };
-  const size = () => { if (sc) sc.resize(frame.clientWidth, frame.clientHeight); };
+  const gl = $('#gl'), size = () => { if (sc) sc.resize(gl.clientWidth, gl.clientHeight); };
   addEventListener('resize', size); size();
   const loop = t => {
     const r = measure();
@@ -34,7 +34,7 @@
       let idx = -1;
       if (cur < .06) idx = 0; else { let bestD = 9; stepP.forEach((p, i) => { if (i && Math.abs(cur - p) < .085 && Math.abs(cur - p) < bestD) { bestD = Math.abs(cur - p); idx = i; } }); if (cur > .93) idx = steps.length - 1; }
       if (idx !== lastIn) { steps.forEach((s, i) => s.classList.toggle('in', i === idx)); lastIn = idx; }
-      if (sc) { sc.state.p = cur; sc.frame(t); }
+      if (sc) { const fb = frame.getBoundingClientRect(); sc.state.fr = { l: fb.left, t: fb.top, w: fb.width, h: fb.height }; sc.state.p = cur; sc.frame(t); }
       const night = cur > .72; hud.classList.toggle('night', night);
       let nm = names[0][1]; names.forEach(([a, n]) => { if (cur >= a) nm = n; }); if (hudT.textContent !== nm) hudT.textContent = nm;
       hudBar.style.width = (cur * 100).toFixed(1) + '%';
