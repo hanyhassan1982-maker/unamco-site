@@ -1,5 +1,11 @@
-@font-face{font-family:"Readex Pro";font-weight:700;font-display:swap;src:url(readex-pro-arabic-700-normal.woff2) format("woff2")}
-.c-page .logo-name{font:700 1.05rem/1.2 "Readex Pro",var(--font-head);white-space:nowrap;letter-spacing:0}
+@font-face{font-family:"Readex Pro";font-weight:400;font-display:swap;src:url(readex-pro-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"Readex Pro";font-weight:400;font-display:swap;src:url(readex-pro-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-200B,U+200F-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Readex Pro";font-weight:600;font-display:swap;src:url(readex-pro-arabic-600-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"Readex Pro";font-weight:600;font-display:swap;src:url(readex-pro-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-200B,U+200F-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Readex Pro";font-weight:700;font-display:swap;src:url(readex-pro-arabic-700-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"Readex Pro";font-weight:700;font-display:swap;src:url(readex-pro-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-200B,U+200F-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--font-head:"Readex Pro",system-ui,sans-serif;--font-body:"Readex Pro",system-ui,sans-serif;--font-latin:"Montserrat","Readex Pro",system-ui,sans-serif}
+.c-page .logo-name{font:700 1.05rem/1.2 var(--font-head);white-space:nowrap;letter-spacing:0}
 /* النسخة ج: هيرو "الموقع يُبنى أمامك" داخل إطار + بقية تصميم النسخة أ */
 :root{--c-gold:#FFC95C;--c-ink:#07152B;--hd-bg:#fff;--hd-fg:#0B2D5B;--hd-mute:#5A6B84;--hd-line:rgba(11,45,91,.14);--c-pg:0}
 :where(.c-page main > section,.c-page footer){position:relative;z-index:3;background-color:#fff}
@@ -71,3 +77,7 @@
   .c-herocopy h1{font-size:2.6rem}
 }
 @media (prefers-reduced-motion:reduce){.c-hint i{animation:none}.c-card,.c-herocopy{opacity:1;transform:none}}
+
+/* Readex Pro أعرض وأكبر ارتفاعًا من Cairo: ضبط خفيف */
+.c-page body,body.c-page{font-size:1rem;line-height:1.95}
+.c-page h1,.c-page h2,.c-page h3,.c-herocopy h1,.c-card h3{font-weight:700}
