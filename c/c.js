@@ -28,7 +28,6 @@
     const visible = r.bottom > 0 && r.top < innerHeight;
     if (visible) {
       const [top, bot] = skyAt(cur);
-      bg.style.background = `linear-gradient(to bottom,${top},${bot})`;
       story.style.backgroundColor = mix(hex(top), hex('#E4ECF6'), .55 - Math.min(.5, cur * .5));
       if (cur > .72) story.style.backgroundColor = mix(hex(top), hex('#0B2D5B'), .35);
       let idx = -1;
