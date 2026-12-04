@@ -93,7 +93,7 @@
     ['إنشاء المباني السكنية والتجارية', 'Construction', 0, .47],
     ['الصيانة والترميم والتأهيل', 'Restoration', 1, .58],
     ['أعمال الإلكتروميكانيكال', 'Electro-mechanical', 6, .71],
-    ['أعمال أنظمة السلامة', 'Safety', 5, .84]
+    ['أعمال أنظمة السلامة', 'Safety', 5, .97]
   ];
   /* ---- أيقونات أيزومترية بنفس لغة هيرو النسخة ب: خرسانة، زجاج، رافعة صفراء، مسارات كهروميكانيكا ---- */
   const S = 9, OY = 80;
@@ -165,7 +165,7 @@
   const reduceSvc = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* مشهد البناء ثلاثي الأبعاد (نفس مشهد هيرو النسخة ب): اختيار الخدمة يقدّم مرحلة البناء */
-  let scn = null, tp = services[0][3], cp = 0, vis = false, raf = 0, auto = null, touched = false, cur = 0, finT = 0;
+  let scn = null, tp = services[0][3], cp = 0, vis = false, raf = 0, auto = null, touched = false, cur = 0;
   try { if (window.UnamcoScene) { scn = UnamcoScene.createScene($('#svcGl')); scn.state.center = true; } } catch (e) { scn = null; }
   if (!scn) draw.innerHTML = iconSvg(services[0][2], 'svc-big');
   const fit = () => { if (scn && draw.clientWidth) scn.resize(draw.clientWidth, draw.clientHeight); };
@@ -182,8 +182,6 @@
     $('#svcName').textContent = services[i][0];
     $('#svcEn').textContent = services[i][1];
     tp = services[i][3];
-    clearTimeout(finT);
-    if (i === services.length - 1) finT = setTimeout(() => { if (cur === services.length - 1) tp = 1; }, 2400);   // بعد السلامة: التسليم ويظهر شعار أماكن على قمة المبنى
     if (!scn) draw.innerHTML = iconSvg(services[i][2], 'svc-big');
     if (focus) rows[i].focus();
   };
