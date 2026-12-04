@@ -291,14 +291,10 @@ body.intro-finished .hero-actions{animation-delay:.36s}
 
 /* ---------- الشركاء ---------- */
 .partners{overflow-x:clip}
-.partners-viewport{overflow:hidden;
-  -webkit-mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent)}
-.partners-marquee{display:flex;width:max-content}
-.partners-marquee.is-running{animation:marquee var(--duration,40s) linear infinite}
-.partners-viewport:hover .partners-marquee{animation-play-state:paused}
-@keyframes marquee{to{transform:translateX(var(--shift,50%))}}
-.partner-card{flex:0 0 auto;width:210px;height:108px;margin-inline-start:20px;display:grid;place-items:center;padding:18px 22px;background:#fff;border:1px solid var(--line)}
-.partner-card img{max-width:100%;max-height:100%;object-fit:contain;mix-blend-mode:multiply}
+.partners-viewport{overflow:visible;width:min(1240px,100% - 48px);margin-inline:auto}
+.partners-marquee{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;width:auto}
+.partner-card{display:flex;align-items:center;justify-content:center;aspect-ratio:3/2;min-width:0;padding:clamp(12px,1.8vw,26px);background:#fff;border:1px solid var(--line);overflow:hidden}
+.partner-card img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
 
 /* ---------- تواصل معنا ---------- */
 .contact{background:var(--navy);color:#fff;padding-block:calc(var(--cut) + clamp(64px,8vw,112px)) clamp(72px,9vw,112px);
@@ -433,7 +429,7 @@ dialog>.gallery-stage img{width:100%;max-height:70vh;object-fit:contain;display:
   .svc-row{grid-template-columns:56px 1fr;gap:0 14px;padding-block:14px}.svc-ico{width:56px;height:48px}
   .svc-name{font-size:1.1rem}
   .svc-en{grid-column:2;margin-top:2px}
-  .partner-card{width:170px;height:92px}
+  .partners-marquee{grid-template-columns:repeat(2,1fr)}.partner-card:last-child{grid-column:1/-1;aspect-ratio:3/1}
   .project-info{padding-inline:20px 20px}
   .project-track{--per:1.12}
   .project-card{clip-path:polygon(0 0,100% 0,100% 100%,28px 100%,0 calc(100% - 28px))}
@@ -448,7 +444,6 @@ dialog>.gallery-stage img{width:100%;max-height:70vh;object-fit:contain;display:
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .intro{display:none}
-  .partners-viewport{overflow-x:auto}
 }
 
 /* ---------- فلتر المشاريع + معرض الصور ---------- */
