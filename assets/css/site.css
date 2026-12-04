@@ -293,7 +293,7 @@ body.intro-finished .hero-actions{animation-delay:.36s}
 .partners{overflow-x:clip}
 .partners-viewport{overflow:hidden;width:min(1240px,100% - 48px);margin-inline:auto}
 .partners-marquee{display:flex;gap:var(--gap,16px);width:100%}
-.partner-card{flex:0 0 var(--cw,210px);width:var(--cw,210px);height:116px;display:grid;place-items:center;padding:18px 24px;background:#fff;border:1px solid var(--line);box-sizing:border-box}
+.partner-card{flex:0 0 var(--cw,210px);width:var(--cw,210px);height:124px;display:grid;place-items:center;padding:12px 16px;background:#fff;border:1px solid var(--line);box-sizing:border-box}
 .partner-card img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
 
 /* ---------- تواصل معنا ---------- */
@@ -429,7 +429,7 @@ dialog>.gallery-stage img{width:100%;max-height:70vh;object-fit:contain;display:
   .svc-row{grid-template-columns:56px 1fr;gap:0 14px;padding-block:14px}.svc-ico{width:56px;height:48px}
   .svc-name{font-size:1.1rem}
   .svc-en{grid-column:2;margin-top:2px}
-  .partner-card{height:92px;padding:14px 16px}
+  .partner-card{height:96px;padding:10px 12px}
   .project-info{padding-inline:20px 20px}
   .project-track{--per:1.12}
   .project-card{clip-path:polygon(0 0,100% 0,100% 100%,28px 100%,0 calc(100% - 28px))}

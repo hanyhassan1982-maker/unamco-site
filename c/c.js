@@ -191,10 +191,10 @@
       clearInterval(timer);
       [...marquee.children].slice(originals.length).forEach(n => n.remove());
       marquee.style.transition = 'none'; marquee.style.transform = 'none'; idx = 0;
-      const W = vp.clientWidth, k = W >= 1000 ? 5 : W >= 700 ? 4 : W >= 480 ? 3 : 2, cw = (W - (k - 1) * gap) / k;
+      const W = vp.clientWidth, k = Math.max(2, Math.min(W >= 1000 ? 5 : W >= 700 ? 4 : W >= 480 ? 3 : 2, originals.length - 1)), cw = (W - (k - 1) * gap) / k;
       marquee.style.setProperty('--cw', cw + 'px'); marquee.style.setProperty('--gap', gap + 'px');
       step = cw + gap;
-      if (originals.length <= k || reduceMotion) return;   // كلها ظاهرة، لا حاجة للحركة
+      if (originals.length <= k || reduceMotion) return;   // يظهر دائمًا أقل من العدد الكلي بواحد على الأقل فتبقى الحركة قائمة
       for (let c = 0; c < k; c++) { const cl = originals[c].cloneNode(true); cl.setAttribute('aria-hidden', 'true'); cl.querySelector('img').alt = ''; marquee.appendChild(cl); }
       timer = setInterval(slide, 3000);
     };
