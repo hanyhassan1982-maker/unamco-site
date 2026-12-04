@@ -331,11 +331,12 @@
       clearInterval(timer);
       [...marquee.children].slice(originals.length).forEach(n => n.remove());
       marquee.style.transition = 'none'; marquee.style.transform = 'none'; idx = 0;
-      const W = vp.clientWidth, k = Math.max(2, Math.min(W >= 1000 ? 5 : W >= 700 ? 4 : W >= 480 ? 3 : 2, originals.length - 1)), cw = (W - (k - 1) * gap) / k;
+      const W = vp.clientWidth, k = Math.max(2, Math.floor((W + gap) / (200 + gap))), cw = (W - (k - 1) * gap) / k;
       marquee.style.setProperty('--cw', cw + 'px'); marquee.style.setProperty('--gap', gap + 'px');
       step = cw + gap;
-      if (originals.length <= k || reduceMotion) return;   // يظهر دائمًا أقل من العدد الكلي بواحد على الأقل فتبقى الحركة قائمة
-      for (let c = 0; c < k; c++) { const cl = originals[c].cloneNode(true); cl.setAttribute('aria-hidden', 'true'); cl.querySelector('img').alt = ''; marquee.appendChild(cl); }
+      if (reduceMotion) return;
+      // نكرر البطاقات حتى يكون هناك دائمًا بطاقات كاملة قادمة، فيستمر الانزلاق مهما كان العدد
+      for (let c = 0; marquee.children.length < originals.length + k; c++) { const cl = originals[c % originals.length].cloneNode(true); cl.setAttribute('aria-hidden', 'true'); const im = cl.querySelector('img'); if (im) im.alt = ''; marquee.appendChild(cl); }
       timer = setInterval(slide, 3000);
     };
     vp.addEventListener('pointerenter', () => { paused = true; }); vp.addEventListener('pointerleave', () => { paused = false; });
