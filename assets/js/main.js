@@ -84,14 +84,16 @@
   }
 
   /* ---------- الخدمات ---------- */
+  // الترتيب هو ترتيب مراحل البناء في هيرو النسخة ب: الموقع ← الهيكل ← الواجهات ← الإلكتروميكانيكال ← السلامة
+  // [الاسم، English، رقم أيقونة المشهد، تقدّم البناء p في المشهد ثلاثي الأبعاد]
   const services = [
-    ['إنشاء المباني السكنية والتجارية', 'Construction'],
-    ['الصيانة والترميم والتأهيل', 'Restoration'],
-    ['أعمال الهيكل الإنشائي والخرسانة', 'Structure'],
-    ['أعمال البنية التحتية وتسوية المواقع', 'Infrastructure'],
-    ['إدارة وتنظيم مواقع المشاريع', 'Project management'],
-    ['أعمال أنظمة السلامة', 'Safety'],
-    ['أعمال الإلكتروميكانيكال', 'Electro-mechanical']
+    ['أعمال البنية التحتية وتسوية المواقع', 'Infrastructure', 3, .13],
+    ['إدارة وتنظيم مواقع المشاريع', 'Project management', 4, .19],
+    ['أعمال الهيكل الإنشائي والخرسانة', 'Structure', 2, .33],
+    ['إنشاء المباني السكنية والتجارية', 'Construction', 0, .47],
+    ['الصيانة والترميم والتأهيل', 'Restoration', 1, .58],
+    ['أعمال الإلكتروميكانيكال', 'Electro-mechanical', 6, .71],
+    ['أعمال أنظمة السلامة', 'Safety', 5, .84]
   ];
   /* ---- أيقونات أيزومترية بنفس لغة هيرو النسخة ب: خرسانة، زجاج، رافعة صفراء، مسارات كهروميكانيكا ---- */
   const S = 9, OY = 80;
@@ -142,14 +144,14 @@
     <div class="svc-list" role="tablist" aria-orientation="vertical" aria-label="خدمات أماكن المتحدة">
       ${services.map(([name, en], i) => `
         <button type="button" class="svc-row" role="tab" id="svc-tab-${i}" aria-selected="${i === 0}" aria-controls="svc-panel" tabindex="${i === 0 ? 0 : -1}" data-i="${i}">
-          ${iconSvg(i, 'svc-ico')}
+          ${iconSvg(services[i][2], 'svc-ico')}
           <span class="svc-name">${name}</span>
           <span class="svc-en" dir="ltr">${en}</span>
         </button>`).join('')}
     </div>
     <div class="svc-sheet" id="svc-panel" role="tabpanel" aria-labelledby="svc-tab-0">
       <div class="svc-art">
-        <div class="svc-draw" id="svcDraw">${bigIcon(0)}</div>
+        <div class="svc-draw" id="svcDraw"><canvas id="svcGl" aria-hidden="true"></canvas></div>
         <div class="svc-dim" aria-hidden="true"></div>
       </div>
       <div class="svc-title-block">
@@ -160,14 +162,39 @@
 
   const rows = [...board.querySelectorAll('.svc-row')];
   const panel = $('#svc-panel'), draw = $('#svcDraw');
-  const select = (i, focus = false) => {
+  const reduceSvc = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* مشهد البناء ثلاثي الأبعاد (نفس مشهد هيرو النسخة ب): اختيار الخدمة يقدّم مرحلة البناء */
+  let scn = null, tp = services[0][3], cp = 0, vis = false, raf = 0, auto = null, touched = false, cur = 0;
+  try { if (window.UnamcoScene) { scn = UnamcoScene.createScene($('#svcGl')); scn.state.center = true; } } catch (e) { scn = null; }
+  if (!scn) draw.innerHTML = iconSvg(services[0][2], 'svc-big');
+  const fit = () => { if (scn && draw.clientWidth) scn.resize(draw.clientWidth, draw.clientHeight); };
+  if (scn) { if ('ResizeObserver' in window) new ResizeObserver(fit).observe(draw); addEventListener('resize', fit); fit(); }
+  const tick = t => {
+    cp += (tp - cp) * (reduceSvc ? 1 : .055); if (Math.abs(tp - cp) < .0006) cp = tp;
+    scn.state.p = cp; scn.frame(t); raf = vis ? requestAnimationFrame(tick) : 0;
+  };
+  const select = (i, focus = false, user = true) => {
+    if (user) { touched = true; clearInterval(auto); }
+    cur = i;
     rows.forEach((r, k) => { r.setAttribute('aria-selected', String(k === i)); r.tabIndex = k === i ? 0 : -1; });
     panel.setAttribute('aria-labelledby', `svc-tab-${i}`);
     $('#svcName').textContent = services[i][0];
     $('#svcEn').textContent = services[i][1];
-    draw.innerHTML = bigIcon(i);                       // إعادة إدراج العنصر تعيد تشغيل حركة الرسم
+    tp = services[i][3];
+    if (!scn) draw.innerHTML = iconSvg(services[i][2], 'svc-big');
     if (focus) rows[i].focus();
   };
+  if (scn) {
+    const startAuto = () => {
+      if (touched || reduceSvc || auto) return;
+      auto = setInterval(() => { if (touched || !vis) return; if (cur >= services.length - 1) { clearInterval(auto); return; } select(cur + 1, false, false); }, 3400);
+    };
+    new IntersectionObserver(es => {
+      vis = es[0].isIntersecting;
+      if (vis) { fit(); if (!raf) raf = requestAnimationFrame(tick); startAuto(); }
+    }, { threshold: .25 }).observe($('#services'));
+  }
   rows.forEach((r, i) => {
     r.addEventListener('click', () => select(i));
     r.addEventListener('focus', () => { if (r.getAttribute('aria-selected') !== 'true') select(i); });
