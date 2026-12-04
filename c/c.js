@@ -177,29 +177,28 @@
   $('#closeDialog').onclick = () => dlg.close();
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
-  /* ---------- شريط الشركاء: تكرار تلقائي حتى يملأ العرض بدون فراغات ---------- */
+  /* ---------- شريط الشركاء: بطاقات كاملة دائمًا، تنزلق بطاقة بطاقة داخل الكونتينر ---------- */
   const marquee = $('#partnersMarquee');
-  if (marquee && !reduceMotion) {
-    const originals = [...marquee.children];
-    const build = () => {
-      [...marquee.children].slice(originals.length).forEach(n => n.remove());
-      marquee.classList.remove('is-running');
-      const setWidth = marquee.getBoundingClientRect().width;
-      if (!setWidth) return;
-      const copies = Math.ceil(innerWidth / setWidth) + 1;
-      for (let c = 0; c < copies; c++) {
-        originals.forEach(n => {
-          const clone = n.cloneNode(true);
-          clone.setAttribute('aria-hidden', 'true');
-          clone.querySelector('img').alt = '';
-          marquee.appendChild(clone);
-        });
-      }
-      marquee.style.setProperty('--shift', setWidth + 'px');
-      marquee.style.setProperty('--duration', Math.round(setWidth / 45) + 's');
-      marquee.classList.add('is-running');
+  if (marquee) {
+    const originals = [...marquee.children], vp = marquee.parentElement, gap = 16;
+    let idx = 0, timer = 0, paused = false, step = 0;
+    const slide = () => {
+      if (paused || document.hidden) return;
+      idx++; marquee.style.transition = 'transform .8s cubic-bezier(.6,0,.2,1)'; marquee.style.transform = `translateX(${idx * step}px)`;
+      if (idx === originals.length) setTimeout(() => { marquee.style.transition = 'none'; marquee.style.transform = 'none'; idx = 0; }, 850);
     };
-    // بطاقات ثابتة الأبعاد: لا حاجة لانتظار تحميل الصور
+    const build = () => {
+      clearInterval(timer);
+      [...marquee.children].slice(originals.length).forEach(n => n.remove());
+      marquee.style.transition = 'none'; marquee.style.transform = 'none'; idx = 0;
+      const W = vp.clientWidth, k = W >= 1000 ? 5 : W >= 700 ? 4 : W >= 480 ? 3 : 2, cw = (W - (k - 1) * gap) / k;
+      marquee.style.setProperty('--cw', cw + 'px'); marquee.style.setProperty('--gap', gap + 'px');
+      step = cw + gap;
+      if (originals.length <= k || reduceMotion) return;   // كلها ظاهرة، لا حاجة للحركة
+      for (let c = 0; c < k; c++) { const cl = originals[c].cloneNode(true); cl.setAttribute('aria-hidden', 'true'); cl.querySelector('img').alt = ''; marquee.appendChild(cl); }
+      timer = setInterval(slide, 3000);
+    };
+    vp.addEventListener('pointerenter', () => { paused = true; }); vp.addEventListener('pointerleave', () => { paused = false; });
     build();
     let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(build, 250); });
   }
