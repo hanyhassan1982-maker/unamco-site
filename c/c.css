@@ -65,7 +65,7 @@
 /* ===== الشركاء داخل كونتينر ===== */
 .partners-box{position:relative;padding:clamp(22px,3vw,40px) 0;background:linear-gradient(135deg,#F4F7FB,#E6EEF8);border:1px solid var(--line);clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,34px 100%,0 calc(100% - 34px))}
 .partners-box::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:linear-gradient(to bottom,#0B2D5B 0 40%,#A7A9AC 40% 62%,#0078D4 62%)}
-.partners-box .partners-viewport{margin:0;width:auto;padding-inline:clamp(22px,3.4vw,44px)}
+.partners-box .partners-viewport{margin:0 clamp(22px,3.4vw,44px);width:auto}
 
 @media (max-width:960px){
   .c-sticky{top:calc(var(--header-h) + 8px)}

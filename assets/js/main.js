@@ -339,13 +339,8 @@
       marquee.style.setProperty('--duration', Math.round(setWidth / 45) + 's');
       marquee.classList.add('is-running');
     };
-    // العرض يعتمد على أبعاد الصور، لذلك نعيد الحساب بعد تحميلها
-    let pending = originals.length;
-    const ready = () => { if (--pending <= 0) build(); };
-    originals.forEach(n => {
-      const img = n.querySelector('img');
-      if (img.complete) ready(); else { img.addEventListener('load', ready); img.addEventListener('error', ready); }
-    });
+    // بطاقات ثابتة الأبعاد: لا حاجة لانتظار تحميل الصور
+    build();
     let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(build, 250); });
   }
 
