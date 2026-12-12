@@ -1,0 +1,11 @@
+# حماية: لا تُعرض مجلدات الملفات
+Options -Indexes
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+</IfModule>
+<FilesMatch "^(lib|migrate)\.php$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "\.(?:tmp|bak|log)$">
+  Require all denied
+</FilesMatch>
