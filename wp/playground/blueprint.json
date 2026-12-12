@@ -5,7 +5,7 @@
   "features": { "networking": true },
   "login": true,
   "steps": [
-    { "step": "setSiteOptions", "options": { "blogname": "UNAMCO", "WPLANG": "ar" } },
+    { "step": "setSiteOptions", "options": { "blogname": "UNAMCO" } },
     { "step": "installTheme", "themeData": { "resource": "url", "url": "https://raw.githubusercontent.com/hanyhassan1982-maker/unamco-site/main/wp/playground/unamco-theme.zip" }, "options": { "activate": true } },
     { "step": "unzip", "zipFile": { "resource": "url", "url": "https://raw.githubusercontent.com/hanyhassan1982-maker/unamco-site/main/wp/playground/unamco-seed-lite.zip" }, "extractToPath": "/wordpress/wp-content/unamco-seed" },
     { "step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; echo unamco_import_seed('/wordpress/wp-content/unamco-seed');" }
