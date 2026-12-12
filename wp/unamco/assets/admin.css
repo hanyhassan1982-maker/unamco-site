@@ -1,0 +1,7 @@
+.u-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:8px 0}
+.u-gal .it{position:relative;border:1px solid #c3c4c7;background:#fff;cursor:move}.u-gal .it img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.u-gal .it b{position:absolute;top:4px;inset-inline-start:4px;background:#2271b1;color:#fff;font-size:11px;padding:0 6px}
+.u-gal .it button{position:absolute;top:4px;inset-inline-end:4px;border:0;background:#b32d2e;color:#fff;cursor:pointer;width:22px;height:22px;line-height:1}
+.u-gal .it.ph{border:2px dashed #2271b1;min-height:100px;background:#f0f6fc}
+.u-tabs a{display:inline-block;margin:0 0 8px 6px}
+.u-f label{display:block;margin-bottom:12px;max-width:760px}.u-f label span{display:block;font-weight:600;margin-bottom:3px}

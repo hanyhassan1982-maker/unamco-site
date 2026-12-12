@@ -1,0 +1,258 @@
+{
+    "projects": [
+        {
+            "name": "فندق هيلتون الرياض",
+            "client": "الشركة اللطيفية",
+            "place": "حي غرناطة، الرياض",
+            "cat": "towers",
+            "images": [
+                "images\/p1-1.jpg"
+            ]
+        },
+        {
+            "name": "المركز المالي كافد – برج 310",
+            "client": "شركة موبكو",
+            "place": "حي الصحافة، الرياض",
+            "cat": "towers",
+            "images": [
+                "images\/p2-1.jpg"
+            ]
+        },
+        {
+            "name": "فندق سوفتيل",
+            "client": "شركة موبكو",
+            "place": "طريق العروبة، الرياض",
+            "cat": "towers",
+            "images": [
+                "images\/p3-1.jpg",
+                "images\/p3-2.jpg",
+                "images\/p3-3.jpg",
+                "images\/p3-4.jpg",
+                "images\/p3-5.jpg",
+                "images\/p3-6.jpg",
+                "images\/p3-7.jpg",
+                "images\/p3-8.jpg",
+                "images\/p3-9.jpg",
+                "images\/p3-10.jpg",
+                "images\/p3-11.jpg",
+                "images\/p3-12.jpg",
+                "images\/p3-13.jpg",
+                "images\/p3-14.jpg",
+                "images\/p3-15.jpg",
+                "images\/p3-16.jpg",
+                "images\/p3-17.jpg",
+                "images\/p3-18.jpg",
+                "images\/p3-19.jpg",
+                "images\/p3-20.jpg",
+                "images\/p3-21.jpg"
+            ]
+        },
+        {
+            "name": "مستشفى SMC 1",
+            "client": "المركز الطبي المتخصص",
+            "place": "طريق الملك فهد، الرياض",
+            "cat": "public",
+            "images": [
+                "images\/p4-1.jpg",
+                "images\/p4-2.jpg",
+                "images\/p4-3.jpg",
+                "images\/p4-4.jpg",
+                "images\/p4-5.jpg",
+                "images\/p4-6.jpg"
+            ]
+        },
+        {
+            "name": "مبنى المحطة الشرقية",
+            "client": "سابتكو",
+            "place": "حي القادسية، الرياض",
+            "cat": "public",
+            "images": [
+                "images\/p5-1.jpg",
+                "images\/p5-2.jpg",
+                "images\/p5-3.jpg",
+                "images\/p5-4.jpg",
+                "images\/p5-5.jpg",
+                "images\/p5-6.jpg",
+                "images\/p5-7.jpg",
+                "images\/p5-8.jpg",
+                "images\/p5-9.jpg",
+                "images\/p5-10.jpg",
+                "images\/p5-11.jpg",
+                "images\/p5-12.jpg",
+                "images\/p5-13.jpg",
+                "images\/p5-14.jpg",
+                "images\/p5-15.jpg",
+                "images\/p5-16.jpg",
+                "images\/p5-17.jpg",
+                "images\/p5-18.jpg",
+                "images\/p5-19.jpg",
+                "images\/p5-20.jpg",
+                "images\/p5-21.jpg",
+                "images\/p5-22.jpg"
+            ]
+        },
+        {
+            "name": "المقر الرئيسي – السعودية للطاقة",
+            "client": "شركة سعودي ايركون",
+            "place": "حي العارض، الرياض",
+            "cat": "public",
+            "images": [
+                "images\/p6-1.jpg"
+            ]
+        },
+        {
+            "name": "مكتب إداري – بورو هابولد",
+            "client": "بورو هابولد",
+            "place": "العليا، الرياض",
+            "cat": "public",
+            "images": [
+                "images\/p7-1.jpg",
+                "images\/p7-2.jpg",
+                "images\/p7-3.jpg",
+                "images\/p7-4.jpg",
+                "images\/p7-5.jpg",
+                "images\/p7-6.jpg",
+                "images\/p7-7.jpg",
+                "images\/p7-8.jpg",
+                "images\/p7-9.jpg",
+                "images\/p7-10.jpg",
+                "images\/p7-11.jpg",
+                "images\/p7-12.jpg"
+            ]
+        },
+        {
+            "name": "مدارس دلتا",
+            "client": "شركة مينا",
+            "place": "حي المروج، الرياض",
+            "cat": "public",
+            "images": [
+                "images\/p8-1.jpg"
+            ]
+        },
+        {
+            "name": "جامع سعدون متلع العتيبي",
+            "client": "مشروع خيري",
+            "place": "حي البيان، الرياض",
+            "cat": "public",
+            "images": [
+                "images\/p9-1.jpg",
+                "images\/p9-2.jpg",
+                "images\/p9-3.jpg",
+                "images\/p9-4.jpg",
+                "images\/p9-5.jpg",
+                "images\/p9-6.jpg",
+                "images\/p9-7.jpg",
+                "images\/p9-8.jpg",
+                "images\/p9-9.jpg"
+            ]
+        },
+        {
+            "name": "مصنع شواحن السيارات الكهربائية",
+            "client": "سعودي كنترول",
+            "place": "منطقة سدير",
+            "cat": "industrial",
+            "images": [
+                "images\/p10-1.jpg",
+                "images\/p10-2.jpg",
+                "images\/p10-3.jpg",
+                "images\/p10-4.jpg",
+                "images\/p10-5.jpg",
+                "images\/p10-6.jpg",
+                "images\/p10-7.jpg",
+                "images\/p10-8.jpg",
+                "images\/p10-9.jpg",
+                "images\/p10-10.jpg",
+                "images\/p10-11.jpg",
+                "images\/p10-12.jpg"
+            ]
+        },
+        {
+            "name": "مصنع SVW للكلادنق والفينير",
+            "client": "SVW",
+            "place": "منطقة سدير",
+            "cat": "industrial",
+            "images": [
+                "images\/p11-1.jpg",
+                "images\/p11-2.jpg",
+                "images\/p11-3.jpg",
+                "images\/p11-4.jpg",
+                "images\/p11-5.jpg",
+                "images\/p11-6.jpg",
+                "images\/p11-7.jpg",
+                "images\/p11-8.jpg",
+                "images\/p11-9.jpg",
+                "images\/p11-10.jpg",
+                "images\/p11-11.jpg",
+                "images\/p11-12.jpg"
+            ]
+        },
+        {
+            "name": "مصنع خرسانة",
+            "client": "شركة الشرق",
+            "place": "ملحم الصناعية",
+            "cat": "industrial",
+            "images": [
+                "images\/p12-1.jpg"
+            ]
+        },
+        {
+            "name": "مطبخ مركزي للإعاشة",
+            "client": "شركة كعكات",
+            "place": "الصناعية 2، الرياض",
+            "cat": "industrial",
+            "images": [
+                "images\/p13-1.jpg",
+                "images\/p13-2.jpg",
+                "images\/p13-3.jpg",
+                "images\/p13-4.jpg",
+                "images\/p13-5.jpg",
+                "images\/p13-6.jpg",
+                "images\/p13-7.jpg",
+                "images\/p13-8.jpg"
+            ]
+        },
+        {
+            "name": "مطبخ ملكي",
+            "client": "شركة فيسكو",
+            "place": "روضة خريم",
+            "cat": "industrial",
+            "images": [
+                "images\/p14-1.jpg",
+                "images\/p14-2.jpg",
+                "images\/p14-3.jpg",
+                "images\/p14-4.jpg",
+                "images\/p14-5.jpg",
+                "images\/p14-6.jpg",
+                "images\/p14-7.jpg",
+                "images\/p14-8.jpg"
+            ]
+        },
+        {
+            "name": "أجنحة فندقية – 22 شقة",
+            "client": "مشروع سكني فندقي",
+            "place": "حي الخليج، الرياض",
+            "cat": "towers",
+            "images": [
+                "images\/p15-1.jpg",
+                "images\/p15-2.jpg",
+                "images\/p15-3.jpg",
+                "images\/p15-4.jpg",
+                "images\/p15-5.jpg",
+                "images\/p15-6.jpg"
+            ]
+        },
+        {
+            "name": "عمارة 12 شقة و4 محلات",
+            "client": "الأستاذة عواطف باطرفي",
+            "place": "حي الرمال، الرياض",
+            "cat": "public",
+            "images": [
+                "images\/p16-1.jpg",
+                "images\/p16-2.jpg",
+                "images\/p16-3.jpg",
+                "images\/p16-4.jpg",
+                "images\/p16-5.jpg"
+            ]
+        }
+    ]
+}
