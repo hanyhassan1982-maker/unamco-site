@@ -4,6 +4,7 @@ define('UNAMCO_VER', '1.0.0');
 require __DIR__ . '/inc/content-defaults.php';
 require __DIR__ . '/inc/data.php';
 require __DIR__ . '/inc/cpt.php';
+require __DIR__ . '/inc/import.php';
 if (is_admin()) require __DIR__ . '/inc/settings.php';
 
 add_action('after_setup_theme', function () {

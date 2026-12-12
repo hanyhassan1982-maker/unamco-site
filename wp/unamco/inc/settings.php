@@ -43,28 +43,10 @@ add_action('admin_menu', function () {
 });
 function unamco_import_page() {
     if (!current_user_can('manage_options')) return;
-    $dir = WP_CONTENT_DIR . '/unamco-seed'; $file = $dir . '/projects.json'; $out = '';
+    $dir = WP_CONTENT_DIR . '/unamco-seed'; $file = $dir . '/projects.json';
     echo '<div class="wrap" dir="rtl"><h1>استيراد المشاريع الأولية</h1>';
     if (!is_file($file)) { echo '<p>ارفع مجلد <code>unamco-seed</code> إلى <code>wp-content/</code> (يحتوي <code>projects.json</code> ومجلد الصور) ثم أعد فتح هذه الصفحة.</p></div>'; return; }
     $data = json_decode((string)file_get_contents($file), true) ?: [];
-    if ($_SERVER['REQUEST_METHOD'] === 'POST' && check_admin_referer('unamco_import')) {
-        require_once ABSPATH . 'wp-admin/includes/file.php'; require_once ABSPATH . 'wp-admin/includes/media.php'; require_once ABSPATH . 'wp-admin/includes/image.php';
-        @set_time_limit(0); $n = 0;
-        foreach ($data['projects'] ?? [] as $i => $p) {
-            if (get_posts(['post_type' => 'unamco_project', 'title' => $p['name'], 'numberposts' => 1, 'post_status' => 'any'])) continue;
-            $pid = wp_insert_post(['post_type' => 'unamco_project', 'post_status' => 'publish', 'post_title' => $p['name'], 'menu_order' => $i]);
-            update_post_meta($pid, '_u_client', $p['client'] ?? ''); update_post_meta($pid, '_u_place', $p['place'] ?? '');
-            if (!empty($p['cat'])) { $t = term_exists($p['cat'], 'unamco_cat'); if ($t) wp_set_object_terms($pid, [(int)$t['term_id']], 'unamco_cat'); }
-            $ids = [];
-            foreach ($p['images'] ?? [] as $img) {
-                $src = $dir . '/' . $img; if (!is_file($src)) continue;
-                $tmp = wp_tempnam($img); copy($src, $tmp);
-                $aid = media_handle_sideload(['name' => basename($img), 'tmp_name' => $tmp], $pid, $p['name']);
-                if (!is_wp_error($aid)) $ids[] = $aid; else @unlink($tmp);
-            }
-            update_post_meta($pid, '_u_gallery', implode(',', $ids)); $n++;
-        }
-        echo '<div class="notice notice-success"><p>تم استيراد ' . (int)$n . ' مشروع.</p></div>';
-    }
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && check_admin_referer('unamco_import')) echo '<div class="notice notice-success"><p>تم استيراد ' . (int)unamco_import_seed($dir) . ' مشروع.</p></div>';
     echo '<p>عدد المشاريع في ملف الاستيراد: <b>' . count($data['projects'] ?? []) . '</b>. المشاريع الموجودة بنفس الاسم تُتخطّى. قد يستغرق الاستيراد دقائق.</p><form method="post">'; wp_nonce_field('unamco_import'); submit_button('ابدأ الاستيراد'); echo '</form></div>';
 }
